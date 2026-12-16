@@ -254,8 +254,7 @@ nav{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-in
     </div>
     <div class="news" id="nw"></div>
     <div class="more"><button class="btn" id="nwmore" hidden>Zobrazit starší novinky</button></div>
-    <p class="small">Ukázkové příspěvky – uprav je v souboru index.html v seznamu NOVINKY.</p>
-  </div>
+      </div>
 </section>
 
 <section id="pripojeni">
@@ -340,8 +339,7 @@ details p{margin:0 0 18px;color:var(--mute);max-width:70ch;animation:open .4s ea
       <p class="lead">Lidé, kteří server staví a starají se o férovou hru. S čímkoli se na ně obrať přes ticket na Discordu.</p>
     </div>
     <div class="team" id="tm"></div>
-    <p class="small">Jména doplň v souboru index.html v seznamu TYM.</p>
-  </div>
+      </div>
 </section>
 
 <section id="faq">
@@ -376,21 +374,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <footer>
   <div class="wrap">
     <span>© 2026 CzechRepublicRP · Komunitní server, není spojen s Rockstar Games ani Cfx.re.</span>
-    <a href="#top">Zpět nahoru ↑</a>
+    <span><a href="admin.html">Administrace</a> · <a href="#top">Zpět nahoru ↑</a></span>
   </div>
 </footer>
 
 <script>
 {
 /* ===== NOVINKY – nejnovější dej nahoru. typ: "update", "event" nebo "nabor" ===== */
-const NOVINKY=[
+let NOVINKY=[
  {datum:'2026-12-16',typ:'update',nadpis:'Spouštíme nový web',text:'CzechRepublicRP má nový web. Najdeš tu návod na připojení, pravidla, frakce a od teď i všechny novinky ze serveru.'},
  {datum:'2026-12-20',typ:'event',nadpis:'Vánoční event na náměstí',text:'Vánoční trhy, soutěže a dárky pro všechny hráče. Sleduj Discord, kde zveřejníme přesný čas.'},
  {datum:'2026-12-10',typ:'nabor',nadpis:'Nábor do Policie ČR',text:'Policie hledá nové strážníky. Přihlášku podáš v kanálu náborů na Discordu, výcvik proběhne o víkendu.'},
  {datum:'2026-12-01',typ:'update',nadpis:'Nová auta a úpravy ekonomiky',text:'Přibyla nová vozidla v autosalonu a upravili jsme ceny v obchodech, aby hra byla vyváženější.'}
 ];
 /* ===== TYM – jméno, role a krátký popis ===== */
-const TYM=[
+let TYM=[
  {jmeno:'Doplň jméno',role:'Majitel',popis:'Vede server a rozhoduje o jeho směru.'},
  {jmeno:'Doplň jméno',role:'Vedení',popis:'Stará se o pravidla, frakce a tým.'},
  {jmeno:'Doplň jméno',role:'Developer',popis:'Skripty, mapy a nové funkce serveru.'},
@@ -482,16 +480,18 @@ const tn={update:['Update',''],event:['Event','ev'],nabor:['Nábor','nb']};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('cs-CZ',{day:'numeric',month:'long',year:'numeric'})};
 const now=new Date();
-const posts=[...NOVINKY].sort((a,b)=>b.datum.localeCompare(a.datum));
+let posts=[];
 const nw=document.getElementById('nw'),more=document.getElementById('nwmore');
 function card(n,i){const [lab,cl]=tn[n.typ]||tn.update;const [y,m,d]=n.datum.split('-').map(Number);const age=(now-new Date(y,m-1,d))/864e5;
  return `<article class="post glass tilt rv in${i===0?' big':''}"><div class="meta"><span class="tag ${cl}">${lab}</span><span>${fmt(n.datum)}</span>${age<7&&age>-60?'<span class="new">Nové</span>':''}</div><h3>${esc(n.nadpis)}</h3><p>${esc(n.text)}</p></article>`}
 let all=false;
-function drawNews(){nw.innerHTML=posts.slice(0,all?posts.length:4).map(card).join('');more.hidden=all||posts.length<=4}
+function drawNews(){posts=[...NOVINKY].sort((a,b)=>b.datum.localeCompare(a.datum));nw.innerHTML=posts.slice(0,all?posts.length:4).map(card).join('');more.hidden=all||posts.length<=4}
 more.addEventListener('click',()=>{all=true;drawNews()});
 drawNews();
 
-document.getElementById('tm').innerHTML=TYM.map(t=>`<div class="mem glass tilt rv in"><div class="av">${esc((t.jmeno.trim()[0]||'?').toUpperCase())}</div><span class="role">${esc(t.role)}</span><h3>${esc(t.jmeno)}</h3><p>${esc(t.popis)}</p></div>`).join('');
+function drawTeam(){document.getElementById('tm').innerHTML=TYM.map(t=>`<div class="mem glass tilt rv in"><div class="av">${esc((t.jmeno.trim()[0]||'?').toUpperCase())}</div><span class="role">${esc(t.role)}</span><h3>${esc(t.jmeno)}</h3><p>${esc(t.popis)}</p></div>`).join('')}
+drawTeam();
+fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;if(Array.isArray(d.novinky)){NOVINKY=d.novinky;drawNews()}if(Array.isArray(d.tym)){TYM=d.tym;drawTeam()}}).catch(()=>{});
 
 const topb=document.getElementById('top');
 topb.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
