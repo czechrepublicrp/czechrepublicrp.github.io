@@ -1,16 +1,16 @@
 {
  "novinky": [
   {
-   "datum": "2026-12-16",
-   "typ": "update",
-   "nadpis": "Spouštíme nový web",
-   "text": "CzechRepublicRP má nový web. Najdeš tu návod na připojení, pravidla, frakce a od teď i všechny novinky ze serveru."
-  },
-  {
    "datum": "2026-12-20",
    "typ": "event",
    "nadpis": "Vánoční event na náměstí",
    "text": "Vánoční trhy, soutěže a dárky pro všechny hráče. Sleduj Discord, kde zveřejníme přesný čas."
+  },
+  {
+   "datum": "2026-12-16",
+   "typ": "update",
+   "nadpis": "Spouštíme nový web",
+   "text": "CzechRepublicRP má nový web. Najdeš tu návod na připojení, pravidla, frakce a od teď i všechny novinky ze serveru."
   },
   {
    "datum": "2026-12-10",
@@ -27,22 +27,17 @@
  ],
  "tym": [
   {
-   "jmeno": "Doplň jméno",
+   "jmeno": "Peto",
    "role": "Majitel",
    "popis": "Vede server a rozhoduje o jeho směru."
   },
   {
-   "jmeno": "Doplň jméno",
+   "jmeno": "Johnyxxxxx",
    "role": "Vedení",
    "popis": "Stará se o pravidla, frakce a tým."
   },
   {
-   "jmeno": "Doplň jméno",
-   "role": "Developer",
-   "popis": "Skripty, mapy a nové funkce serveru."
-  },
-  {
-   "jmeno": "Doplň jméno",
+   "jmeno": "Honz1k",
    "role": "Admin",
    "popis": "Řeší tickety a dohlíží na férovou hru."
   }
