@@ -183,13 +183,13 @@ const T=[
  {id:'kroky',n:'Připojení',p:'Kroky návodu na připojení. Kód serveru je v záložce Obecné.',l:'kroky',nw:()=>({nadpis:'',text:''}),title:(x,i)=>(i+1)+'. '+(x.nadpis||'Nový krok'),
   f:[['nadpis','Nadpis'],['text','Text','textarea',{w:1}]]},
  {id:'frakce',n:'Frakce',l:'frakce',nw:()=>({ikona:'star',nadpis:'',text:''}),title:x=>x.nadpis||'Nová frakce',
-  f:[['ikona','Ikona','select',{o:IKONY}],['nadpis','Název'],['text','Popis','textarea',{w:1}]]},
+  f:[['ikona','Ikona','select',{o:IKONY}],['nadpis','Název'],['text','Krátký popis','textarea',{w:1}],['detail','Podrobnosti po kliknutí','textarea',{w:1,hint:'Zobrazí se v okně po kliknutí na kartu. Třeba co frakce dělá a co je potřeba ke vstupu.'}]]},
  {id:'galerie',n:'Galerie',p:'Screenshoty ze serveru. Sekci zapneš v záložce Sekce.',l:'galerie',nw:()=>({src:'',popis:''}),title:x=>x.popis||'Obrázek',
   f:[['src','Obrázek','image',{w:1}],['popis','Popisek','',{w:1}]]},
  {id:'pravidla',n:'Pravidla',l:'pravidla',nw:()=>({nadpis:'',text:''}),title:(x,i)=>(i+1)+'. '+(x.nadpis||'Nové pravidlo'),
-  f:[['nadpis','Pravidlo'],['text','Vysvětlení','textarea',{w:1}]]},
+  f:[['nadpis','Pravidlo'],['text','Krátké vysvětlení','textarea',{w:1}],['detail','Podrobnosti po kliknutí','textarea',{w:1,hint:'Příklady, výjimky, tresty… Zobrazí se po kliknutí.'}]]},
  {id:'tym',n:'Tým',l:'tym',nw:()=>({jmeno:'',role:'',popis:'',foto:''}),title:x=>x.jmeno||'Nový člen',
-  f:[['foto','Fotka / avatar','image',{w:1,hint:'Prázdné = první písmeno jména.'}],['jmeno','Jméno'],['role','Role'],['popis','Popis','',{w:1}]]},
+  f:[['foto','Fotka / avatar','image',{w:1,hint:'Prázdné = první písmeno jména.'}],['jmeno','Jméno'],['role','Role'],['popis','Popis','',{w:1}],['detail','Podrobnosti po kliknutí','textarea',{w:1,hint:'Např. čím se zabývá a kdy je k zastižení.'}]]},
  {id:'faq',n:'FAQ',l:'faq',nw:()=>({otazka:'',odpoved:''}),title:x=>x.otazka||'Nová otázka',
   f:[['otazka','Otázka','',{w:1}],['odpoved','Odpověď','textarea',{w:1}]]}
 ];

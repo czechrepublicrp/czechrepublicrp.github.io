@@ -93,58 +93,70 @@
   {
    "ikona": "police",
    "nadpis": "Policie ČR",
-   "text": "Hlídky, vyšetřování, zásahová jednotka i dopravní policie. Výcvik a hodnosti podle reálné struktury."
+   "text": "Hlídky, vyšetřování, zásahová jednotka i dopravní policie. Výcvik a hodnosti podle reálné struktury.",
+   "detail": "Jako policista hlídkuješ ve městě, řešíš dopravní nehody, přestupky i vyšetřování trestných činů. Postupně můžeš projít výcvikem a stoupat v hodnostech.\n\nCo potřebuješ: whitelist, mikrofon, chuť hrát vážné RP a dodržovat postupy frakce."
   },
   {
    "ikona": "ems",
    "nadpis": "Záchranná služba",
-   "text": "Výjezdy k nehodám, ošetřování a nemocnice. Zachraňuj životy na silnici i v ulicích."
+   "text": "Výjezdy k nehodám, ošetřování a nemocnice. Zachraňuj životy na silnici i v ulicích.",
+   "detail": "Jezdíš k nehodám, ošetřuješ zraněné a staráš se o pacienty v nemocnici. Bez záchranky se ve městě nikdo nevrátí do hry.\n\nCo potřebuješ: whitelist, mikrofon a klidnou hlavu i ve vypjatých situacích."
   },
   {
    "ikona": "fire",
    "nadpis": "Hasiči",
-   "text": "Požáry, technické zásahy a vyprošťování. Spolupráce s policií a záchrankou."
+   "text": "Požáry, technické zásahy a vyprošťování. Spolupráce s policií a záchrankou.",
+   "detail": "Zasahuješ u požárů, dopravních nehod a technických zásahů a vyprošťuješ lidi z havarovaných aut. Úzce spolupracuješ s policií a záchrankou.\n\nCo potřebuješ: whitelist, mikrofon a týmového ducha."
   },
   {
    "ikona": "mech",
    "nadpis": "Autoservis",
-   "text": "Opravy, tuning a odtahovka. Bez dobrého mechanika se město zastaví."
+   "text": "Opravy, tuning a odtahovka. Bez dobrého mechanika se město zastaví.",
+   "detail": "Opravuješ a tuníš auta, odtahuješ vraky a pomáháš hráčům, kteří uvízli na cestě. Dobrý mechanik má ve městě vždycky práci.\n\nCo potřebuješ: whitelist a chuť pomáhat ostatním."
   },
   {
    "ikona": "biz",
    "nadpis": "Podnikání",
-   "text": "Vlastní bar, autobazar nebo realitka. Najímej zaměstnance a buduj firmu."
+   "text": "Vlastní bar, autobazar nebo realitka. Najímej zaměstnance a buduj firmu.",
+   "detail": "Založ si vlastní firmu, třeba bar, autobazar nebo realitní kancelář. Najímej zaměstnance, vymýšlej akce a buduj si jméno ve městě.\n\nCo potřebuješ: nápad, schválení podnikatelského záměru na Discordu a trpělivost."
   },
   {
    "ikona": "gang",
    "nadpis": "Organizace",
-   "text": "Kriminální podsvětí s promyšleným RP. Vstup jen přes schválenou žádost."
+   "text": "Kriminální podsvětí s promyšleným RP. Vstup jen přes schválenou žádost.",
+   "detail": "Kriminální podsvětí s promyšleným příběhem. Organizace hrají dlouhodobé RP, mají vlastní hierarchii a pravidla.\n\nCo potřebuješ: schválenou žádost na Discordu a zkušenosti s RP. Organizace musí dodržovat pravidla pro kriminální RP."
   }
  ],
  "pravidla": [
   {
    "nadpis": "Respektuj ostatní",
-   "text": "Žádné urážky, rasismus ani toxické chování mimo RP."
+   "text": "Žádné urážky, rasismus ani toxické chování mimo RP.",
+   "detail": ""
   },
   {
    "nadpis": "Žádný RDM a VDM",
-   "text": "Nezabíjej ani nepřejížděj hráče bez RP důvodu."
+   "text": "Nezabíjej ani nepřejížděj hráče bez RP důvodu.",
+   "detail": ""
   },
   {
    "nadpis": "Žádný metagaming",
-   "text": "Nepoužívej informace z Discordu nebo streamu ve hře."
+   "text": "Nepoužívej informace z Discordu nebo streamu ve hře.",
+   "detail": ""
   },
   {
    "nadpis": "Hraj realisticky",
-   "text": "Ceň si života postavy (Fear RP) a nedělej nemožné kousky."
+   "text": "Ceň si života postavy (Fear RP) a nedělej nemožné kousky.",
+   "detail": ""
   },
   {
    "nadpis": "Žádné cheaty a bugy",
-   "text": "Zneužití chyb nebo modmenu znamená trvalý ban."
+   "text": "Zneužití chyb nebo modmenu znamená trvalý ban.",
+   "detail": ""
   },
   {
    "nadpis": "Spory řeš přes ticket",
-   "text": "Ve hře zůstaň v roli, stížnost podej na Discordu."
+   "text": "Ve hře zůstaň v roli, stížnost podej na Discordu.",
+   "detail": ""
   }
  ],
  "faq": [
@@ -200,19 +212,22 @@
    "jmeno": "Peto",
    "role": "Majitel",
    "popis": "Vede server a rozhoduje o jeho směru.",
-   "foto": ""
+   "foto": "",
+   "detail": ""
   },
   {
    "jmeno": "Johnyxxxxx",
    "role": "Vedení",
    "popis": "Stará se o pravidla, frakce a tým.",
-   "foto": ""
+   "foto": "",
+   "detail": ""
   },
   {
    "jmeno": "Honz1k",
    "role": "Admin",
    "popis": "Řeší tickety a dohlíží na férovou hru.",
-   "foto": ""
+   "foto": "",
+   "detail": ""
   }
  ],
  "galerie": []
