@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#b30b15">
 <title>Administrace webu</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -178,8 +180,8 @@ const T=[
   ['uvod.zobrazitStaty','Zobrazit statistiky pod úvodem (hráči online, frakce, tým)','toggle',{w:1}],['uvod.zobrazitPas','Zobrazit běžící pás','toggle',{w:1}],['uvod.pas','Slova v běžícím pásu','textarea',{w:1,hint:'Odděl čárkou.'}]]},
  {id:'sekce',n:'Sekce',p:'Zapni nebo vypni sekce a přejmenuj je. Jejich obsah upravíš v dalších záložkách.',sek:1},
  {id:'novinky',n:'Novinky',p:'Nejnovější příspěvek se zobrazí velký nahoře. Řadí se podle data.',l:'novinky',sort:1,
-  nw:()=>({datum:today(),typ:'update',nadpis:'',text:''}),title:x=>x.nadpis||'Nová novinka',
-  f:[['datum','Datum','date'],['typ','Typ','select',{o:TYPY}],['nadpis','Nadpis','',{w:1}],['text','Text','textarea',{w:1}]]},
+  nw:()=>({datum:today(),cas:'',typ:'update',nadpis:'',text:''}),title:x=>x.nadpis||'Nová novinka',
+  f:[['datum','Datum','date'],['cas','Čas (jen u eventů)','',{hint:'Např. 19:00. Na webu se pak ukáže odpočet do eventu.'}],['typ','Typ','select',{o:TYPY}],['nadpis','Nadpis','',{w:1}],['text','Text','textarea',{w:1}]]},
  {id:'kroky',n:'Připojení',p:'Kroky návodu na připojení. Kód serveru je v záložce Obecné.',l:'kroky',nw:()=>({nadpis:'',text:''}),title:(x,i)=>(i+1)+'. '+(x.nadpis||'Nový krok'),
   f:[['nadpis','Nadpis'],['text','Text','textarea',{w:1}]]},
  {id:'frakce',n:'Frakce',l:'frakce',nw:()=>({ikona:'star',nadpis:'',text:''}),title:x=>x.nadpis||'Nová frakce',
