@@ -1,4 +1,173 @@
 {
+ "nastaveni": {
+  "nazev": "CzechRepublic",
+  "nazevZvyrazneni": "RP",
+  "barva": "#e3141f",
+  "motiv": "auto",
+  "cfx": "4gaaelv",
+  "discord": "https://discord.gg/6UbQJVXxrP",
+  "logo": "",
+  "paticka": "Komunitní server, není spojen s Rockstar Games ani Cfx.re."
+ },
+ "uvod": {
+  "stitek": "Český FiveM roleplay · zdarma",
+  "nadpis": "Život v Česku. Tvůj příběh.",
+  "text": "CzechRepublicRP je český FiveM roleplay server zdarma. Staň se policistou, záchranářem, mechanikem nebo podnikatelem a piš vlastní příběh s komunitou, která hraje férově.",
+  "tlacitko1": "Jak se připojit",
+  "tlacitko2": "Discord komunita",
+  "tagy": "Zdarma, Česky, Serious RP, Whitelist přes Discord",
+  "odznak1": "Serious RP",
+  "odznak1text": "Realistické frakce",
+  "odznak2": "0 Kč",
+  "odznak2text": "Navždy zdarma",
+  "obrazek": "",
+  "pas": "Policie ČR, Záchranná služba, Hasiči, Autoservis, Podnikání, Organizace, Serious RP, Zdarma, Česká komunita",
+  "zobrazitPas": true
+ },
+ "sekce": {
+  "novinky": {
+   "zobrazit": true,
+   "menu": "Novinky",
+   "nadpis": "Novinky",
+   "text": "Updaty serveru, eventy a nábory na jednom místě."
+  },
+  "pripojeni": {
+   "zobrazit": true,
+   "menu": "Připojení",
+   "nadpis": "Připoj se za pár minut",
+   "text": "Potřebuješ jen legální GTA V a klienta FiveM. Všechno ostatní je zdarma."
+  },
+  "frakce": {
+   "zobrazit": true,
+   "menu": "Frakce",
+   "nadpis": "Vyber si, kým budeš",
+   "text": "Státní složky i civilní život. Každá frakce má vlastní vedení, výcvik a náborový proces na Discordu."
+  },
+  "galerie": {
+   "zobrazit": false,
+   "menu": "Galerie",
+   "nadpis": "Galerie",
+   "text": "Momenty z našeho města."
+  },
+  "pravidla": {
+   "zobrazit": true,
+   "menu": "Pravidla",
+   "nadpis": "Základní pravidla",
+   "text": "Zkrácený přehled. Úplná pravidla najdeš na Discordu a jejich znalost je podmínkou whitelistu."
+  },
+  "tym": {
+   "zobrazit": true,
+   "menu": "Tým",
+   "nadpis": "Náš tým",
+   "text": "Lidé, kteří server staví a starají se o férovou hru. S čímkoli se na ně obrať přes ticket na Discordu."
+  },
+  "faq": {
+   "zobrazit": true,
+   "menu": "FAQ",
+   "nadpis": "Časté dotazy",
+   "text": ""
+  },
+  "vyzva": {
+   "zobrazit": true,
+   "nadpis": "Město na tebe čeká",
+   "text": "Přidej se na Discord, získej whitelist a začni hrát ještě dnes. Vstup je a vždy bude zdarma.",
+   "tlacitko": "Vstoupit na Discord"
+  }
+ },
+ "kroky": [
+  {
+   "nadpis": "Nainstaluj FiveM",
+   "text": "Stáhni klienta z fivem.net a propoj ho se svým účtem Rockstar."
+  },
+  {
+   "nadpis": "Přidej se na Discord",
+   "text": "Přečti si pravidla, ověř se a požádej o whitelist v kanálu pro nové hráče."
+  },
+  {
+   "nadpis": "Vytvoř postavu",
+   "text": "Připoj se na server, vymysli si jméno, příběh a vyraz do ulic."
+  }
+ ],
+ "frakce": [
+  {
+   "ikona": "police",
+   "nadpis": "Policie ČR",
+   "text": "Hlídky, vyšetřování, zásahová jednotka i dopravní policie. Výcvik a hodnosti podle reálné struktury."
+  },
+  {
+   "ikona": "ems",
+   "nadpis": "Záchranná služba",
+   "text": "Výjezdy k nehodám, ošetřování a nemocnice. Zachraňuj životy na silnici i v ulicích."
+  },
+  {
+   "ikona": "fire",
+   "nadpis": "Hasiči",
+   "text": "Požáry, technické zásahy a vyprošťování. Spolupráce s policií a záchrankou."
+  },
+  {
+   "ikona": "mech",
+   "nadpis": "Autoservis",
+   "text": "Opravy, tuning a odtahovka. Bez dobrého mechanika se město zastaví."
+  },
+  {
+   "ikona": "biz",
+   "nadpis": "Podnikání",
+   "text": "Vlastní bar, autobazar nebo realitka. Najímej zaměstnance a buduj firmu."
+  },
+  {
+   "ikona": "gang",
+   "nadpis": "Organizace",
+   "text": "Kriminální podsvětí s promyšleným RP. Vstup jen přes schválenou žádost."
+  }
+ ],
+ "pravidla": [
+  {
+   "nadpis": "Respektuj ostatní",
+   "text": "Žádné urážky, rasismus ani toxické chování mimo RP."
+  },
+  {
+   "nadpis": "Žádný RDM a VDM",
+   "text": "Nezabíjej ani nepřejížděj hráče bez RP důvodu."
+  },
+  {
+   "nadpis": "Žádný metagaming",
+   "text": "Nepoužívej informace z Discordu nebo streamu ve hře."
+  },
+  {
+   "nadpis": "Hraj realisticky",
+   "text": "Ceň si života postavy (Fear RP) a nedělej nemožné kousky."
+  },
+  {
+   "nadpis": "Žádné cheaty a bugy",
+   "text": "Zneužití chyb nebo modmenu znamená trvalý ban."
+  },
+  {
+   "nadpis": "Spory řeš přes ticket",
+   "text": "Ve hře zůstaň v roli, stížnost podej na Discordu."
+  }
+ ],
+ "faq": [
+  {
+   "otazka": "Je hraní opravdu zdarma?",
+   "odpoved": "Ano. Server je zdarma a nic nemusíš kupovat. Potřebuješ jen vlastní legální kopii GTA V."
+  },
+  {
+   "otazka": "Jak získám whitelist?",
+   "odpoved": "Připoj se na Discord, přečti si pravidla a vyplň žádost. Tým ji projde a pozve tě na krátký pohovor."
+  },
+  {
+   "otazka": "Musím mít mikrofon?",
+   "odpoved": "Ano, hlasová komunikace je základ roleplaye. Mikrofon by měl být čistý a bez ruchů."
+  },
+  {
+   "otazka": "Od kolika let můžu hrát?",
+   "odpoved": "Věkovou hranici a další podmínky najdeš v úplných pravidlech na Discordu."
+  },
+  {
+   "otazka": "Jak se přidám k policii nebo záchrance?",
+   "odpoved": "Nábory vypisují vedení frakcí na Discordu. Sleduj kanál s oznámeními a podej přihlášku."
+  }
+ ],
  "novinky": [
   {
    "datum": "2026-12-20",
@@ -29,17 +198,21 @@
   {
    "jmeno": "Peto",
    "role": "Majitel",
-   "popis": "Vede server a rozhoduje o jeho směru."
+   "popis": "Vede server a rozhoduje o jeho směru.",
+   "foto": ""
   },
   {
    "jmeno": "Johnyxxxxx",
    "role": "Vedení",
-   "popis": "Stará se o pravidla, frakce a tým."
+   "popis": "Stará se o pravidla, frakce a tým.",
+   "foto": ""
   },
   {
    "jmeno": "Honz1k",
    "role": "Admin",
-   "popis": "Řeší tickety a dohlíží na férovou hru."
+   "popis": "Řeší tickety a dohlíží na férovou hru.",
+   "foto": ""
   }
- ]
+ ],
+ "galerie": []
 }

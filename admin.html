@@ -5,219 +5,323 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#b30b15">
-<title>Administrace · CzechRepublicRP</title>
+<title>Administrace webu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff0f0,#0b0103);--ink:light-dark(#22070a,#fff4f4);--mute:light-dark(#6e3d42,#e2b9bd);--glass:light-dark(#ffffff8c,#ffffff12);--glass2:light-dark(#ffffffcc,#ffffff1c);--edge:light-dark(#ffffffe6,#ffffff2e);--shade:light-dark(#9a0f1a22,#00000066);--hot:light-dark(#c20d18,#ff4a55);--b1:light-dark(#ff6b74,#d4111e);--b2:light-dark(#ffb0b5,#7a0812)}
+:root{color-scheme:light dark;--a:#e3141f;--a1:#ff3b47;--a3:#b30b15;--bg:light-dark(color-mix(in srgb,var(--a) 7%,#fff),color-mix(in srgb,var(--a) 5%,#060102));--ink:light-dark(#22070a,#fff4f4);--mute:light-dark(#6b4a4d,#dcc0c3);--glass:light-dark(#ffffff8c,#ffffff12);--glass2:light-dark(#ffffffcc,#ffffff1c);--edge:light-dark(#ffffffe6,#ffffff2e);--shade:light-dark(#9a0f1a22,#00000066);--hot:light-dark(var(--a3),var(--a1));--grad:linear-gradient(135deg,var(--a1),var(--a3))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
-h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
-h1{font-size:clamp(24px,4vw,34px)}h2{font-size:20px}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(24px,4vw,34px)}h2{font-size:19px}h3{font-size:15px;margin:0}
 a{color:var(--hot)}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.7}
-.bg i:nth-child(1){width:55vmax;height:55vmax;background:var(--b1);left:-18vmax;top:-18vmax}
-.bg i:nth-child(2){width:45vmax;height:45vmax;background:var(--b2);right:-14vmax;bottom:-10vmax}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.6}
+.bg i:nth-child(1){width:55vmax;height:55vmax;background:var(--a1);left:-22vmax;top:-22vmax}
+.bg i:nth-child(2){width:45vmax;height:45vmax;background:var(--a3);right:-18vmax;bottom:-14vmax;opacity:.35}
 .glass{background:linear-gradient(140deg,#ffffff38,#ffffff00 40%),var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 #ffffff55,0 20px 50px -20px var(--shade);border-radius:22px}
-.wrap{max-width:960px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font:700 15px Manrope,sans-serif;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);cursor:pointer;text-decoration:none}
-.btn.red{background:linear-gradient(135deg,#ff3b47,#b30b15);color:#fff;border-color:#ff8a91;box-shadow:0 8px 24px -8px #e3141f}
-.btn.ghost{background:none}
-.btn:disabled{opacity:.5;cursor:default}
-.ico{width:40px;min-height:40px;padding:0;font-size:18px}
-:focus-visible{outline:3px solid #ff8a91;outline-offset:2px}
-label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.wrap{max-width:1000px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 130px max(16px,env(safe-area-inset-left))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font:700 15px Manrope,sans-serif;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.red{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 24px -8px var(--a)}
+.btn.ghost{background:none}.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.ico{width:40px;min-height:40px;padding:0;font-size:17px}
+:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+label,.lab{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:5px}
+.hint{font-size:12.5px;color:var(--mute);margin:4px 0 0}
 input,select,textarea{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:var(--glass2);border:1px solid var(--edge);border-radius:14px;padding:11px 14px;min-height:44px}
-textarea{min-height:90px;resize:vertical}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+input[type=color]{padding:4px;width:64px;height:44px;cursor:pointer;flex:none}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
 
 <style>
-.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 10px 10px 18px;border-radius:999px;margin-bottom:24px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 8px 8px 18px;border-radius:999px;margin-bottom:20px}
 .top b{font-family:Unbounded,sans-serif;font-size:15px;margin-inline-end:auto}
-.top b span{color:var(--hot)}
 @media(max-width:560px){.top{border-radius:22px}}
 </style>
-<div class="wrap">
 <header class="top glass">
-  <b>CzechRepublic<span>RP</span> · Admin</b>
-  <a class="btn ghost" href="./">Zobrazit web</a>
-  <button class="btn ghost" id="out" hidden>Odhlásit</button>
+  <b id="brand">Administrace</b>
+  <a class="btn ghost sm" href="./" target="_blank" rel="noopener">Otevřít web ↗</a>
+  <button class="btn ghost sm" id="themeb" >Světlý / tmavý</button>
+  <button class="btn ghost sm" id="out" hidden>Odhlásit</button>
 </header>
 
 <style>
-.login{padding:clamp(22px,5vw,40px);display:grid;gap:18px;max-width:620px;margin:6vh auto 0}
+.login{padding:clamp(22px,5vw,40px);display:grid;gap:18px;max-width:620px;margin:5vh auto 0}
 .login p{margin:0;color:var(--mute)}
-.help{font-size:15px;color:var(--mute)}
-.help summary{cursor:pointer;font-weight:700;color:var(--ink);padding:6px 0}
-.help ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+details.help{font-size:15px;color:var(--mute)}
+details.help summary{cursor:pointer;font-weight:700;color:var(--ink);padding:6px 0}
+details.help ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
 .err{color:var(--hot);font-weight:700;min-height:1.5em;margin:0}
-.chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--mute);font-weight:600}
-.chk input{width:20px;min-height:20px;height:20px;accent-color:#e3141f}
+.chk{display:flex;gap:10px;align-items:center}
+.chk input{width:22px;min-height:22px;height:22px;accent-color:var(--a);flex:none}
+.chk label{margin:0;font-size:15px}
 </style>
 <section class="login glass" id="login">
   <div>
     <h1>Přihlášení</h1>
     <p>Přihlas se tokenem z GitHubu, který má právo zapisovat do repozitáře webu. Token zůstane jen v tomto prohlížeči.</p>
   </div>
-  <form id="lf">
-    <label for="tok">GitHub token</label>
-    <input id="tok" type="password" autocomplete="current-password" placeholder="github_pat_…" required>
-    <p class="chk" style="margin:12px 0"><input type="checkbox" id="rem" checked><label for="rem" style="margin:0;font-size:15px">Zapamatovat na tomto zařízení</label></p>
-    <button class="btn red" id="lbtn" style="width:100%">Přihlásit</button>
+  <form id="lf" style="display:grid;gap:14px">
+    <div><label for="tok">GitHub token</label><input id="tok" type="password" autocomplete="current-password" placeholder="github_pat_…" required></div>
+    <div class="chk"><input type="checkbox" id="rem" checked><label for="rem">Zapamatovat na tomto zařízení</label></div>
+    <button class="btn red" id="lbtn">Přihlásit</button>
     <p class="err" id="lerr" role="alert"></p>
   </form>
   <details class="help">
     <summary>Jak získám token?</summary>
     <ol>
-      <li>Otevři <a href="https://github.com/settings/personal-access-tokens/new" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
-      <li>Pojmenuj ho třeba „Admin webu“ a nastav platnost.</li>
-      <li>U <b>Repository access</b> zvol <b>Only select repositories</b> a vyber <b>czechrepublicrp</b>.</li>
-      <li>V <b>Permissions → Repository permissions</b> nastav <b>Contents</b> na <b>Read and write</b>.</li>
+      <li>Otevři <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+      <li>U <b>Resource owner</b> vyber organizaci, které repozitář webu patří.</li>
+      <li>U <b>Repository access</b> zvol <b>Only select repositories</b> a vyber repozitář webu.</li>
+      <li>V <b>Repository permissions</b> nastav <b>Contents</b> na <b>Read and write</b>.</li>
       <li>Klikni <b>Generate token</b>, zkopíruj ho a vlož sem. Nikomu ho neposílej.</li>
     </ol>
+  </details>
+  <details class="help">
+    <summary>Pokročilé: repozitář</summary>
+    <div style="margin-top:8px"><label for="repo">Repozitář (vlastník/název)</label><input id="repo" spellcheck="false"><p class="hint">Zjistí se samo z adresy webu. Měň jen když víš, co děláš.</p></div>
   </details>
 </section>
 
 <style>
-.tabs{display:flex;gap:6px;padding:5px;border-radius:999px;width:max-content;max-width:100%;margin-bottom:18px}
-.tabs button{border:0;background:none;color:var(--ink);font:700 15px Manrope,sans-serif;min-height:42px;padding:0 20px;border-radius:999px;cursor:pointer}
-.tabs button[aria-selected=true]{background:linear-gradient(135deg,#ff3b47,#b30b15);color:#fff}
+.tabs{display:flex;gap:4px;padding:5px;border-radius:999px;overflow-x:auto;margin-bottom:18px;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;color:var(--ink);font:700 14.5px Manrope,sans-serif;min-height:42px;padding:0 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--grad);color:#fff}
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.head p{margin:0;color:var(--mute);font-size:15px}
+.head p{margin:0;color:var(--mute);font-size:15px;max-width:60ch}
 .list{display:grid;gap:14px}
-.item{padding:18px;display:grid;gap:12px}
-.row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,160px) minmax(0,1fr);gap:12px}
-.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.box{padding:20px;display:grid;gap:14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.fields .w{grid-column:1/-1}
+.ih{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
 .del{color:var(--hot)}
 .empty{padding:30px;text-align:center;color:var(--mute)}
-@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row>div:last-child{grid-column:1/-1}}
+.img{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.img .pv{width:84px;height:60px;border-radius:12px;background:var(--glass2);border:1px solid var(--edge);flex:none;display:grid;place-items:center;font-size:12px;color:var(--mute);overflow:hidden}
+.img .pv img{width:100%;height:100%;object-fit:cover}
+.img input[type=file]{display:none}
+.img .u{flex:1 1 180px;width:auto}
+.col{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{width:32px;height:32px;border-radius:50%;border:2px solid var(--edge);cursor:pointer;padding:0}
+.tg{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:700;color:var(--ink);font-size:15px;margin:0}
+.tg input{appearance:none;-webkit-appearance:none;width:52px;height:30px;min-height:30px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge);position:relative;cursor:pointer;flex:none;padding:0;transition:background .25s}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0004;transition:transform .3s cubic-bezier(.5,1.6,.4,1)}
+.tg input:checked{background:var(--grad)}.tg input:checked::after{transform:translateX(22px)}
+.grp{font-family:Unbounded,sans-serif;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.off .fields{opacity:.5}
 </style>
 <main id="app" hidden>
-  <div class="tabs glass" role="tablist">
-    <button role="tab" aria-selected="true" data-t="novinky">Novinky</button>
-    <button role="tab" aria-selected="false" data-t="tym">Tým</button>
-  </div>
+  <div class="tabs glass" role="tablist" id="tabs"></div>
   <div id="pane"></div>
 </main>
 </div>
 
 <style>
-.bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;width:min(560px,calc(100% - 24px));transition:transform .4s cubic-bezier(.5,1.5,.4,1);z-index:20}
+.bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,150%);display:flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;width:min(580px,calc(100% - 24px));transition:transform .4s cubic-bezier(.5,1.5,.4,1);z-index:20}
 .bar.show{transform:translate(-50%,0)}
 .bar span{flex:1;font-weight:700;font-size:15px}
-.toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translate(-50%,-150%);padding:12px 20px;border-radius:999px;font-weight:700;z-index:30;transition:transform .4s cubic-bezier(.5,1.5,.4,1);max-width:calc(100% - 24px);text-align:center}
+@media(max-width:480px){.bar{border-radius:22px;flex-wrap:wrap;padding:12px}.bar span{flex:1 1 100%;text-align:center}.bar .btn{flex:1}}
+.toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translate(-50%,-160%);padding:12px 20px;border-radius:999px;font-weight:700;z-index:30;transition:transform .4s cubic-bezier(.5,1.5,.4,1);max-width:calc(100% - 24px);text-align:center}
 .toast.show{transform:translate(-50%,0)}
 </style>
-<div class="bar glass" id="bar"><span id="btxt">Máš neuložené změny</span><button class="btn ghost" id="undo">Zahodit</button><button class="btn red" id="save">Uložit na web</button></div>
+<div class="bar glass" id="bar"><span>Máš neuložené změny</span><button class="btn ghost" id="undo">Zahodit</button><button class="btn red" id="save">Uložit na web</button></div>
 <div class="toast glass" id="toast" role="status"></div>
 
 <script>
 {
-const REPO='Johnyyyxxxx/czechrepublicrp',FILE='data.json',API='https://api.github.com/repos/'+REPO;
 const $=id=>document.getElementById(id);
+const root=document.documentElement;
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let theme=null;try{theme=localStorage.getItem('czrp-theme')}catch(e){}
-if(theme)document.documentElement.dataset.theme=theme;
+const FILE='data.json';
 
-let token='',sha=null,data={novinky:[],tym:[]},saved='',tab='novinky';
+/* repozitář z adresy webu */
+function detectRepo(){const h=location.hostname;if(h.endsWith('.github.io')){const o=h.split('.')[0];const seg=location.pathname.split('/').filter(Boolean);const first=seg[0]&&!/\.html?$/i.test(seg[0])?seg[0]:'';return o+'/'+(first||h)}return 'czechrepublicrp/czechrepublicrp'}
+let REPO='';try{REPO=localStorage.getItem('czrp-repo')||''}catch(e){}
+REPO=REPO||detectRepo();$('repo').value=REPO;
+
+/* motiv */
+let th=null;try{th=localStorage.getItem('czrp-theme')}catch(e){}
+root.dataset.theme=th||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+$('themeb').addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('czrp-theme',t)}catch(e){}});
+
+function hsl(hex){let m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return null;const n=parseInt(m[1],16);let r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s*100,l*100]}
+function accent(hex){const c=hsl(hex);if(!c)return;const[h,s,l]=c;root.style.setProperty('--a',hex);root.style.setProperty('--a1',`hsl(${h} ${s}% ${Math.min(95,l+10)}%)`);root.style.setProperty('--a3',`hsl(${h} ${s}% ${Math.max(5,l-12)}%)`)}
+
+/* ---------- co se dá upravit ---------- */
+const IKONY=[['police','Odznak (policie)'],['ems','Kříž (záchranka)'],['fire','Plamen (hasiči)'],['mech','Klíč (mechanik)'],['biz','Kufřík (podnikání)'],['gang','Koruna (organizace)'],['car','Auto'],['taxi','Taxi'],['house','Dům'],['heart','Srdce'],['law','Váhy (soud, právníci)'],['news','Noviny (média)'],['star','Hvězda']];
+const TYPY=[['update','Update'],['event','Event'],['nabor','Nábor'],['oznameni','Oznámení']];
+const SEKCE=[['novinky','Novinky'],['pripojeni','Připojení'],['frakce','Frakce'],['galerie','Galerie'],['pravidla','Pravidla'],['tym','Tým'],['faq','Časté dotazy']];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const T=[
+ {id:'obecne',n:'Obecné',p:'Název, barva, logo a odkazy pro celý web.',f:[
+  ['nastaveni.nazev','Název – první část'],['nastaveni.nazevZvyrazneni','Název – zvýrazněná část','',{hint:'Zobrazí se barevně, např. „RP“.'}],
+  ['nastaveni.barva','Hlavní barva webu','color',{w:1}],['nastaveni.motiv','Výchozí motiv pro nové návštěvníky','select',{o:[['auto','Podle zařízení'],['light','Světlý'],['dark','Tmavý']]}],
+  ['nastaveni.logo','Logo','image',{w:1,hint:'Čtvercový obrázek. Prázdné = výchozí logo.'}],
+  ['nastaveni.cfx','Kód serveru','',{hint:'Část za cfx.re/join/, např. 4gaaelv. Používá se i pro počet hráčů.'}],['nastaveni.discord','Odkaz na Discord','url'],
+  ['nastaveni.paticka','Text v patičce','',{w:1}]]},
+ {id:'uvod',n:'Úvod',p:'První obrazovka webu.',f:[
+  ['uvod.stitek','Štítek nad nadpisem','',{hint:'Když server běží, nahradí se počtem hráčů.'}],['uvod.nadpis','Hlavní nadpis'],
+  ['uvod.text','Text pod nadpisem','textarea',{w:1}],['uvod.tlacitko1','Tlačítko 1 (na připojení)'],['uvod.tlacitko2','Tlačítko 2 (Discord)'],
+  ['uvod.tagy','Štítky pod tlačítky','',{w:1,hint:'Odděl čárkou.'}],
+  ['uvod.odznak1','Plovoucí odznak 1'],['uvod.odznak1text','Odznak 1 – popisek'],['uvod.odznak2','Plovoucí odznak 2'],['uvod.odznak2text','Odznak 2 – popisek'],
+  ['uvod.obrazek','Obrázek vpravo','image',{w:1,hint:'Prázdné = animované noční město.'}],
+  ['uvod.zobrazitPas','Zobrazit běžící pás','toggle',{w:1}],['uvod.pas','Slova v běžícím pásu','textarea',{w:1,hint:'Odděl čárkou.'}]]},
+ {id:'sekce',n:'Sekce',p:'Zapni nebo vypni sekce a přejmenuj je. Jejich obsah upravíš v dalších záložkách.',sek:1},
+ {id:'novinky',n:'Novinky',p:'Nejnovější příspěvek se zobrazí velký nahoře. Řadí se podle data.',l:'novinky',sort:1,
+  nw:()=>({datum:today(),typ:'update',nadpis:'',text:''}),title:x=>x.nadpis||'Nová novinka',
+  f:[['datum','Datum','date'],['typ','Typ','select',{o:TYPY}],['nadpis','Nadpis','',{w:1}],['text','Text','textarea',{w:1}]]},
+ {id:'kroky',n:'Připojení',p:'Kroky návodu na připojení. Kód serveru je v záložce Obecné.',l:'kroky',nw:()=>({nadpis:'',text:''}),title:(x,i)=>(i+1)+'. '+(x.nadpis||'Nový krok'),
+  f:[['nadpis','Nadpis'],['text','Text','textarea',{w:1}]]},
+ {id:'frakce',n:'Frakce',l:'frakce',nw:()=>({ikona:'star',nadpis:'',text:''}),title:x=>x.nadpis||'Nová frakce',
+  f:[['ikona','Ikona','select',{o:IKONY}],['nadpis','Název'],['text','Popis','textarea',{w:1}]]},
+ {id:'galerie',n:'Galerie',p:'Screenshoty ze serveru. Sekci zapneš v záložce Sekce.',l:'galerie',nw:()=>({src:'',popis:''}),title:x=>x.popis||'Obrázek',
+  f:[['src','Obrázek','image',{w:1}],['popis','Popisek','',{w:1}]]},
+ {id:'pravidla',n:'Pravidla',l:'pravidla',nw:()=>({nadpis:'',text:''}),title:(x,i)=>(i+1)+'. '+(x.nadpis||'Nové pravidlo'),
+  f:[['nadpis','Pravidlo'],['text','Vysvětlení','textarea',{w:1}]]},
+ {id:'tym',n:'Tým',l:'tym',nw:()=>({jmeno:'',role:'',popis:'',foto:''}),title:x=>x.jmeno||'Nový člen',
+  f:[['foto','Fotka / avatar','image',{w:1,hint:'Prázdné = první písmeno jména.'}],['jmeno','Jméno'],['role','Role'],['popis','Popis','',{w:1}]]},
+ {id:'faq',n:'FAQ',l:'faq',nw:()=>({otazka:'',odpoved:''}),title:x=>x.otazka||'Nová otázka',
+  f:[['otazka','Otázka','',{w:1}],['odpoved','Odpověď','textarea',{w:1}]]}
+];
+const BASE={nastaveni:{},uvod:{},sekce:{},kroky:[],frakce:[],pravidla:[],faq:[],novinky:[],tym:[],galerie:[]};
+
+/* ---------- stav ---------- */
+let token='',sha=null,data=null,saved='',tab='obecne';const local={};
 const store={get(){try{return localStorage.getItem('czrp-admin')||sessionStorage.getItem('czrp-admin')||''}catch(e){return ''}},
- set(t,rem){try{(rem?localStorage:sessionStorage).setItem('czrp-admin',t)}catch(e){}},
+ set(t,rem){try{this.clear();(rem?localStorage:sessionStorage).setItem('czrp-admin',t)}catch(e){}},
  clear(){try{localStorage.removeItem('czrp-admin');sessionStorage.removeItem('czrp-admin')}catch(e){}}};
-
-function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3200)}
-const gh=(path,opt={})=>fetch(API+path,{...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(opt.headers||{})}});
+const get=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const set=(o,p,v)=>{const k=p.split('.');const last=k.pop();let t=o;for(const x of k){if(typeof t[x]!=='object'||!t[x])t[x]={};t=t[x]}t[last]=v};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3600)}
+const gh=(path,opt={})=>fetch('https://api.github.com/repos/'+REPO+path,{...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(opt.headers||{})}});
 const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
-const b64enc=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(o)};
-
-async function login(t,rem){
-  token=t.trim();$('lerr').textContent='';$('lbtn').disabled=true;$('lbtn').textContent='Ověřuji…';
-  try{
-    const r=await gh('');
-    if(r.status===401)throw 'Token je neplatný nebo vypršel.';
-    if(r.status===404)throw 'Token nemá přístup k repozitáři czechrepublicrp.';
-    if(!r.ok)throw 'GitHub odpověděl chybou '+r.status+'.';
-    const j=await r.json();
-    if(j.permissions&&!j.permissions.push)throw 'Token má jen právo číst. Nastav Contents na Read and write.';
-    await load();
-    store.set(token,rem);
-    $('login').hidden=true;$('app').hidden=false;$('out').hidden=false;render();
-  }catch(e){token='';$('lerr').textContent=typeof e==='string'?e:'Nepodařilo se spojit s GitHubem.'}
-  $('lbtn').disabled=false;$('lbtn').textContent='Přihlásit';
-}
-async function load(){
-  const r=await gh('/contents/'+FILE+'?ref=main&t='+Date.now());
-  if(r.status===404){sha=null;data={novinky:[],tym:[]}}
-  else{if(!r.ok)throw 'Nepodařilo se načíst data webu.';const j=await r.json();sha=j.sha;data=JSON.parse(b64dec(j.content))}
-  data.novinky=Array.isArray(data.novinky)?data.novinky:[];data.tym=Array.isArray(data.tym)?data.tym:[];
-  data.novinky.sort((a,b)=>String(b.datum).localeCompare(String(a.datum)));saved=JSON.stringify(data);dirty();
-}
+const bytes64=b=>{let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(o)};
+const b64enc=s=>bytes64(new TextEncoder().encode(s));
 function dirty(){$('bar').classList.toggle('show',JSON.stringify(data)!==saved)}
 
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function render(){
-  document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
-  const p=$('pane');
-  if(tab==='novinky'){
-    p.innerHTML=`<div class="head"><p>Nejnovější příspěvek se na webu zobrazí velký nahoře.</p><button class="btn red" id="add">+ Přidat novinku</button></div><div class="list">${data.novinky.map((n,i)=>`
-      <div class="item glass" data-i="${i}">
-        <div class="row">
-          <div><label for="d${i}">Datum</label><input type="date" id="d${i}" data-k="datum" value="${esc(n.datum)}"></div>
-          <div><label for="t${i}">Typ</label><select id="t${i}" data-k="typ">${[['update','Update'],['event','Event'],['nabor','Nábor']].map(([v,l])=>`<option value="${v}"${n.typ===v?' selected':''}>${l}</option>`).join('')}</select></div>
-          <div><label for="h${i}">Nadpis</label><input id="h${i}" data-k="nadpis" value="${esc(n.nadpis)}" placeholder="Nadpis novinky"></div>
-        </div>
-        <div><label for="x${i}">Text</label><textarea id="x${i}" data-k="text" placeholder="Co je nového?">${esc(n.text)}</textarea></div>
-        <div class="acts"><button class="btn ghost del" data-del="${i}">Smazat</button></div>
-      </div>`).join('')||'<div class="empty glass">Zatím žádné novinky.</div>'}</div>`;
-  }else{
-    p.innerHTML=`<div class="head"><p>Pořadí na webu odpovídá pořadí tady.</p><button class="btn red" id="add">+ Přidat člena</button></div><div class="list">${data.tym.map((t,i)=>`
-      <div class="item glass" data-i="${i}">
-        <div class="row">
-          <div><label for="j${i}">Jméno</label><input id="j${i}" data-k="jmeno" value="${esc(t.jmeno)}" placeholder="Přezdívka"></div>
-          <div><label for="r${i}">Role</label><input id="r${i}" data-k="role" value="${esc(t.role)}" placeholder="Admin"></div>
-          <div><label for="p${i}">Popis</label><input id="p${i}" data-k="popis" value="${esc(t.popis)}" placeholder="Čím se zabývá"></div>
-        </div>
-        <div class="acts"><button class="btn ico" data-up="${i}" aria-label="Posunout výš"${i===0?' disabled':''}>↑</button><button class="btn ico" data-down="${i}" aria-label="Posunout níž"${i===data.tym.length-1?' disabled':''}>↓</button><button class="btn ghost del" data-del="${i}">Smazat</button></div>
-      </div>`).join('')||'<div class="empty glass">Zatím nikdo v týmu.</div>'}</div>`;
-  }
+/* ---------- přihlášení a načtení ---------- */
+async function login(t,rem){
+ token=t.trim();REPO=$('repo').value.trim()||detectRepo();$('lerr').textContent='';$('lbtn').disabled=true;$('lbtn').textContent='Ověřuji…';
+ try{
+  const r=await gh('');
+  if(r.status===401)throw 'Token je neplatný nebo vypršel.';
+  if(r.status===404)throw 'Token nemá přístup k repozitáři '+REPO+'.';
+  if(!r.ok)throw 'GitHub odpověděl chybou '+r.status+'.';
+  const j=await r.json();if(j.permissions&&!j.permissions.push)throw 'Token má jen právo číst. Nastav Contents na Read and write.';
+  await load();store.set(token,rem);try{localStorage.setItem('czrp-repo',REPO)}catch(e){}
+  $('login').hidden=true;$('app').hidden=false;$('out').hidden=false;render();
+ }catch(e){token='';$('lerr').textContent=typeof e==='string'?e:'Nepodařilo se spojit s GitHubem.'}
+ $('lbtn').disabled=false;$('lbtn').textContent='Přihlásit';
+}
+async function load(){
+ const r=await gh('/contents/'+FILE+'?t='+Date.now());let d={};
+ if(r.status===404)sha=null;else{if(!r.ok)throw 'Nepodařilo se načíst data webu.';const j=await r.json();sha=j.sha;d=JSON.parse(b64dec(j.content))}
+ data=JSON.parse(JSON.stringify(BASE));for(const k in d)data[k]=d[k];
+ for(const[k]of[...SEKCE,['vyzva']])if(!data.sekce[k])data.sekce[k]={zobrazit:true,menu:'',nadpis:'',text:''};
+ data.novinky.sort((a,b)=>String(b.datum).localeCompare(String(a.datum)));
+ saved=JSON.stringify(data);accent(data.nastaveni.barva);
+ $('brand').textContent='Administrace · '+(((data.nastaveni.nazev||'')+(data.nastaveni.nazevZvyrazneni||''))||'web');dirty();
 }
 
-$('pane').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const i=+e.target.closest('.item').dataset.i;data[tab][i][k]=e.target.value;dirty()});
-$('pane').addEventListener('change',e=>{if(e.target.dataset.k==='datum'){data.novinky.sort((a,b)=>String(b.datum).localeCompare(String(a.datum)));render()}});
+/* ---------- formuláře ---------- */
+let uid=0;
+function field(path,lab,type,o,val){
+ o=o||{};const id='f'+(++uid),v=val??'';const w=o.w?'w':'';const hint=o.hint?`<p class="hint">${esc(o.hint)}</p>`:'';
+ if(type==='textarea')return `<div class="${w}"><label for="${id}">${esc(lab)}</label><textarea id="${id}" data-p="${path}">${esc(v)}</textarea>${hint}</div>`;
+ if(type==='select')return `<div class="${w}"><label for="${id}">${esc(lab)}</label><select id="${id}" data-p="${path}">${o.o.map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${esc(l)}</option>`).join('')}</select>${hint}</div>`;
+ if(type==='toggle')return `<div class="${w}"><label class="tg"><input type="checkbox" data-p="${path}" data-b="1"${v!==false?' checked':''}>${esc(lab)}</label>${hint}</div>`;
+ if(type==='color'){const sw=['#e3141f','#ff6a00','#f5b301','#16a34a','#0ea5e9','#2563eb','#7c3aed','#db2777','#64748b'];return `<div class="${w}"><span class="lab">${esc(lab)}</span><div class="col"><input type="color" aria-label="${esc(lab)}" data-p="${path}" value="${esc(v||'#e3141f')}"><div class="sw">${sw.map(c=>`<button type="button" aria-label="Barva ${c}" data-sw="${c}" data-sp="${path}" style="background:${c}"></button>`).join('')}</div></div>${hint}</div>`}
+ if(type==='image'){const src=local[v]||(v?(/^https?:/.test(v)?v:'./'+v):'');return `<div class="${w}"><span class="lab">${esc(lab)}</span><div class="img"><span class="pv">${src?`<img src="${esc(src)}" alt="">`:'žádný'}</span><label class="btn sm" style="margin:0;color:var(--ink);font-size:14px"><span>Nahrát</span><input type="file" accept="image/*" data-up="${path}"></label>${v?`<button type="button" class="btn sm ghost del" data-clr="${path}">Odebrat</button>`:''}<input class="u" data-p="${path}" value="${esc(v)}" placeholder="nebo vlož odkaz na obrázek" aria-label="${esc(lab)} – odkaz"></div>${hint}</div>`}
+ return `<div class="${w}"><label for="${id}">${esc(lab)}</label><input id="${id}" type="${type==='date'?'date':type==='url'?'url':'text'}" data-p="${path}" value="${esc(v)}">${hint}</div>`;
+}
+function render(){
+ $('tabs').innerHTML=T.map(t=>`<button role="tab" data-t="${t.id}" aria-selected="${t.id===tab}">${t.n}</button>`).join('');
+ const t=T.find(x=>x.id===tab),p=$('pane');
+ if(t.sek){p.innerHTML=`<div class="head"><p>${esc(t.p)}</p></div><div class="list">${[...SEKCE,['vyzva','Výzva na konci (Discord)']].map(([k,n])=>{const s=data.sekce[k];return `<div class="box glass${s.zobrazit===false?' off':''}"><div class="grp">${esc(n)}${field('sekce.'+k+'.zobrazit','Zobrazit','toggle',{},s.zobrazit)}</div><div class="fields">${k!=='vyzva'?field('sekce.'+k+'.menu','Název v menu','',{},s.menu):''}${field('sekce.'+k+'.nadpis','Nadpis','',{},s.nadpis)}${field('sekce.'+k+'.text','Text pod nadpisem','textarea',{w:1},s.text)}${k==='vyzva'?field('sekce.vyzva.tlacitko','Text tlačítka','',{},s.tlacitko):''}</div></div>`}).join('')}</div>`;return}
+ if(!t.l){p.innerHTML=`<div class="head"><p>${esc(t.p)}</p></div><div class="box glass"><div class="fields">${t.f.map(([pa,l,ty,o])=>field(pa,l,ty||'',o,get(data,pa))).join('')}</div></div>`;return}
+ const L=data[t.l];
+ p.innerHTML=`<div class="head"><p>${esc(t.p||'Pořadí na webu odpovídá pořadí tady.')}</p><button class="btn red" id="add">+ Přidat</button></div><div class="list">${L.map((x,i)=>`
+  <div class="box glass" data-i="${i}"><div class="ih"><h3>${esc(t.title(x,i))}</h3><div class="acts">${t.sort?'':`<button class="btn ico" data-mv="-1" aria-label="Posunout výš"${i===0?' disabled':''}>↑</button><button class="btn ico" data-mv="1" aria-label="Posunout níž"${i===L.length-1?' disabled':''}>↓</button>`}<button class="btn ghost sm del" data-del>Smazat</button></div></div>
+  <div class="fields">${t.f.map(([k,l,ty,o])=>field(t.l+'.'+i+'.'+k,l,ty||'',o,x[k])).join('')}</div></div>`).join('')||'<div class="empty glass">Zatím prázdné. Přidej první položku.</div>'}</div>`;
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;render()});
+function upd(el){const p=el.dataset.p;if(!p)return;const v=el.dataset.b?el.checked:el.value;set(data,p,v);
+ if(p==='nastaveni.barva')accent(v);
+ if(el.dataset.b&&p.startsWith('sekce.'))el.closest('.box').classList.toggle('off',!v);
+ const box=el.closest('[data-i]');if(box){const t=T.find(x=>x.id===tab);box.querySelector('h3').textContent=t.title(data[t.l][+box.dataset.i],+box.dataset.i)}
+ dirty()}
+$('pane').addEventListener('input',e=>upd(e.target));
+$('pane').addEventListener('change',e=>{const el=e.target;if(el.dataset.up){upload(el);return}upd(el);
+ if(el.classList.contains('u'))render();
+ if(tab==='novinky'&&/\.datum$/.test(el.dataset.p||'')){data.novinky.sort((a,b)=>String(b.datum).localeCompare(String(a.datum)));render()}});
 $('pane').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;const L=data[tab];
-  if(b.id==='add'){if(tab==='novinky')L.unshift({datum:today(),typ:'update',nadpis:'',text:''});else L.push({jmeno:'',role:'',popis:''});render();dirty();const f=$('pane').querySelector(tab==='novinky'?'#h0':`#j${L.length-1}`);f&&f.focus();return}
-  if(b.dataset.del){const i=+b.dataset.del;const it=$('pane').querySelector(`[data-i="${i}"]`);if(b.dataset.sure){L.splice(i,1);render();dirty()}else{b.dataset.sure=1;b.textContent='Opravdu smazat?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Smazat'}},3000)}return}
-  if(b.dataset.up){const i=+b.dataset.up;[L[i-1],L[i]]=[L[i],L[i-1]];render();dirty()}
-  if(b.dataset.down){const i=+b.dataset.down;[L[i+1],L[i]]=[L[i],L[i+1]];render();dirty()}
+ const b=e.target.closest('button');if(!b)return;const t=T.find(x=>x.id===tab);
+ if(b.dataset.sw){set(data,b.dataset.sp,b.dataset.sw);accent(b.dataset.sw);render();dirty();return}
+ if(b.dataset.clr){set(data,b.dataset.clr,'');render();dirty();return}
+ if(!t.l)return;const L=data[t.l];
+ if(b.id==='add'){const it=t.nw();if(t.sort)L.unshift(it);else L.push(it);render();dirty();const bx=$('pane').querySelector(`[data-i="${t.sort?0:L.length-1}"]`);bx.scrollIntoView({block:'center'});const f=bx.querySelector('input:not([type=file]):not([type=checkbox]),textarea');f&&f.focus({preventScroll:true});return}
+ const box=b.closest('[data-i]');if(!box)return;const i=+box.dataset.i;
+ if(b.hasAttribute('data-del')){if(b.dataset.sure){L.splice(i,1);render();dirty()}else{b.dataset.sure=1;b.textContent='Opravdu smazat?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Smazat'}},3000)}return}
+ if(b.dataset.mv){const j=i+ +b.dataset.mv;[L[i],L[j]]=[L[j],L[i]];render();dirty()}
 });
-document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.t;render()}));
 
-$('undo').addEventListener('click',()=>{data=JSON.parse(saved);render();dirty()});
+/* ---------- nahrávání obrázků ---------- */
+async function shrink(file){
+ const ext0=(file.name.split('.').pop()||'png').toLowerCase();
+ if(file.type==='image/gif'||file.type==='image/svg+xml'||(file.size<900e3&&/png|webp|jpeg/.test(file.type)))return{blob:file,ext:ext0};
+ const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file)});
+ const s=Math.min(1,1920/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);const png=file.type==='image/png';
+ const blob=await new Promise(ok=>c.toBlob(ok,png?'image/png':'image/jpeg',.86));return{blob,ext:png?'png':'jpg'};
+}
+async function upload(el){
+ const file=el.files[0];if(!file)return;const path=el.dataset.up;const lab=el.closest('label').querySelector('span');lab.textContent='Nahrávám…';
+ try{
+  if(file.size>25e6)throw 'Obrázek je moc velký (max. 25 MB).';
+  const{blob,ext}=await shrink(file);
+  const name=(file.name.replace(/\.[^.]+$/,'').normalize('NFD').replace(/[^\w-]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase()||'obrazek').slice(0,40);
+  const fp='img/'+Date.now().toString(36)+'-'+name+'.'+ext;
+  const r=await gh('/contents/'+fp,{method:'PUT',body:JSON.stringify({message:'Admin: nahrán obrázek '+name,content:bytes64(new Uint8Array(await blob.arrayBuffer()))})});
+  if(!r.ok)throw 'Nahrání selhalo (chyba '+r.status+').';
+  local[fp]=URL.createObjectURL(blob);set(data,path,fp);render();dirty();toast('Obrázek nahrán ✓ Teď ulož změny.');
+ }catch(e){toast(typeof e==='string'?e:'Obrázek se nepodařilo nahrát.');lab.textContent='Nahrát'}
+}
+
+/* ---------- uložení ---------- */
+$('undo').addEventListener('click',()=>{data=JSON.parse(saved);accent(data.nastaveni.barva);render();dirty()});
 $('save').addEventListener('click',async()=>{
-  const s=$('save');s.disabled=true;s.textContent='Ukládám…';
-  try{
-    data.novinky=data.novinky.filter(n=>n.nadpis.trim()||n.text.trim());data.tym=data.tym.filter(t=>t.jmeno.trim());
-    const body={message:'Admin: úprava novinek a týmu',content:b64enc(JSON.stringify(data,null,1)+'\n'),branch:'main'};if(sha)body.sha=sha;
-    let r=await gh('/contents/'+FILE,{method:'PUT',body:JSON.stringify(body)});
-    if(r.status===409||r.status===422){toast('Někdo mezitím web změnil. Načti stránku a zkus to znovu.');throw 0}
-    if(!r.ok){toast('Uložení selhalo (chyba '+r.status+').');throw 0}
-    const j=await r.json();sha=j.content.sha;saved=JSON.stringify(data);render();dirty();
-    toast('Uloženo ✓ Na webu se změna objeví zhruba do minuty.');
-  }catch(e){}
-  s.disabled=false;s.textContent='Uložit na web';
+ const s=$('save');s.disabled=true;s.textContent='Ukládám…';
+ try{
+  const tr=v=>String(v||'').trim();
+  data.novinky=data.novinky.filter(n=>tr(n.nadpis)||tr(n.text));
+  data.tym=data.tym.filter(t=>tr(t.jmeno)||t.foto);
+  data.galerie=data.galerie.filter(g=>tr(g.src));
+  for(const k of['kroky','frakce','pravidla'])data[k]=data[k].filter(x=>tr(x.nadpis));
+  data.faq=data.faq.filter(f=>tr(f.otazka));
+  const body={message:'Admin: úprava webu',content:b64enc(JSON.stringify(data,null,1)+'\n')};if(sha)body.sha=sha;
+  const r=await gh('/contents/'+FILE,{method:'PUT',body:JSON.stringify(body)});
+  if(r.status===409||r.status===422){toast('Někdo mezitím web změnil. Obnov stránku a zkus to znovu.');throw 0}
+  if(!r.ok){toast('Uložení selhalo (chyba '+r.status+').');throw 0}
+  const j=await r.json();sha=j.content.sha;saved=JSON.stringify(data);render();dirty();
+  toast('Uloženo ✓ Na webu se změna objeví zhruba do minuty.');
+ }catch(e){}
+ s.disabled=false;s.textContent='Uložit na web';
 });
-addEventListener('beforeunload',e=>{if(token&&JSON.stringify(data)!==saved){e.preventDefault();e.returnValue=''}});
-
+addEventListener('beforeunload',e=>{if(token&&data&&JSON.stringify(data)!==saved){e.preventDefault();e.returnValue=''}});
 $('lf').addEventListener('submit',e=>{e.preventDefault();login($('tok').value,$('rem').checked)});
-$('out').addEventListener('click',()=>{store.clear();token='';location.reload()});
-const t0=store.get();if(t0){$('tok').value=t0;login(t0,true)}
+$('out').addEventListener('click',()=>{store.clear();location.reload()});
+let rem0=false;try{rem0=!!localStorage.getItem('czrp-admin')}catch(e){}
+const t0=store.get();if(t0){$('tok').value=t0;$('rem').checked=rem0;login(t0,rem0)}
 }
 </script>
 </body>
