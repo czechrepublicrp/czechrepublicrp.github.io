@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b30b15">
+<title>CzechRepublicRP</title>
+<meta name="claude:search" content="Moderní webová stránka FiveM roleplay serveru CzechRepublicRP ve stylu liquid glass s červenými animovanými barevnými skvrnami na pozadí. Obsahuje úvod s nočním panoramatem města, návod na připojení, frakce, pravidla, časté dotazy a odkaz na Discord. Lze přepnout světlý a tmavý motiv. Připomíná skleněné rozhraní ve stylu glassmorphismu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff0f0,#0b0103);--ink:light-dark(#22070a,#fff4f4);--mute:light-dark(#6e3d42,#e2b9bd);--glass:light-dark(#ffffff8c,#ffffff12);--glass2:light-dark(#ffffffb8,#ffffff1f);--edge:light-dark(#ffffffe6,#ffffff2e);--shade:light-dark(#9a0f1a22,#00000066);--hot:light-dark(#c20d18,#ff4a55);--b1:light-dark(#ff6b74,#d4111e);--b2:light-dark(#ffb0b5,#7a0812);--b3:#ff2f3b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.08;margin:0 0 .45em;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.4vw,46px)}h3{font-size:19px}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 #ffffff55,inset 0 -1px 0 #ffffff10,0 20px 50px -20px var(--shade);border-radius:24px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:1px solid var(--edge);cursor:pointer;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}.btn.red{background:linear-gradient(135deg,#ff3b47,#b30b15);color:#fff;border-color:#ff8a91;box-shadow:0 10px 30px -8px #e3141f99,inset 0 1px 0 #ffffff66}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-120%);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+:focus-visible{outline:3px solid #ff8a91;outline-offset:3px}
+section{padding:80px 0;position:relative}html{scroll-padding-top:96px;scroll-behavior:smooth}
+.rv{opacity:0;transform:translateY(30px) scale(.98);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}.rv.in{opacity:1;transform:none;filter:none}
+.glass{background:linear-gradient(140deg,#ffffff38 0%,#ffffff00 38%,#ffffff00 70%,#ffffff1a 100%),var(--glass)}
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cur{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,#ff2f3b55,transparent 65%);pointer-events:none;z-index:-1;filter:blur(10px)}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#ff8a91,#e3141f,#ff3b47);z-index:50;box-shadow:0 0 12px #e3141f}
+.rip{position:absolute;border-radius:50%;background:#ffffff80;transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.links a.on{background:var(--glass2);color:var(--hot)}
+@media (hover:none){.cur{display:none}}
+@media(max-width:1024px){section{padding:64px 0}.hero{padding-top:40px}}
+@media(max-width:860px){
+ .hero .wrap{gap:28px}
+ .hero .wrap>.rv:first-child{text-align:center}
+ .hero .wrap p{margin-inline:auto}.cta,.tags{justify-content:center}
+ .scene{max-width:620px;margin:0 auto}
+}
+@media(max-width:600px){
+ section{padding:52px 0}.wrap{padding:0 16px}
+ h3{font-size:17px}.hero p{font-size:16.5px}
+ .cta .btn{flex:1 1 100%}
+ .badge{padding:8px 12px;font-size:13px;border-radius:14px}.badge .ico{width:28px;height:28px;border-radius:9px}.badge small{font-size:12px}
+ .b-a{left:4px;bottom:-14px}.b-b{right:4px;top:-14px}
+ .glass{border-radius:20px}
+ .step,.card{padding:20px}
+ .faqbox{padding:4px 18px}summary{font-size:16px}
+ .conn .btn{flex:1 1 100%}
+ .bg i{filter:blur(50px)}
+ .tick span{-webkit-backdrop-filter:none;backdrop-filter:none;padding:10px 18px;font-size:13px}
+ footer .wrap{flex-direction:column;text-align:center;align-items:center}
+ .rules li::after{font-size:22px;min-width:40px}
+}
+footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:55vmax;height:55vmax;background:var(--b1);left:-15vmax;top:-15vmax}
+.bg i:nth-child(2){width:45vmax;height:45vmax;background:var(--b2);right:-12vmax;top:20vh;animation-duration:28s;animation-direction:alternate-reverse}
+.bg i:nth-child(3){width:35vmax;height:35vmax;background:var(--b3);left:30vw;bottom:-18vmax;animation-duration:24s;opacity:.5}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,transparent,var(--bg) 85%);opacity:.55}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,6vh) scale(1.15)}100%{transform:translate(-6vw,10vh) scale(.95)}}
+</style>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="cur" id="cur" aria-hidden="true"></div><div class="prog" id="prog" aria-hidden="true"></div>
+
+<style>
+nav{position:sticky;top:12px;z-index:20;padding:0 12px}
+nav .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 8px 8px 16px;border-radius:999px}
+.logo{display:flex;align-items:center;gap:10px;font:700 16px Unbounded,sans-serif;text-decoration:none;margin-inline-end:auto}
+.logo svg{filter:drop-shadow(0 4px 10px #e3141f88)}
+.links{display:flex;gap:2px;overflow-x:auto}
+.links a{padding:10px 14px;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:999px;transition:background .2s}
+.links a:hover{background:var(--glass2)}
+.tog{position:relative;display:flex;border-radius:999px;padding:4px;background:var(--glass);border:1px solid var(--edge)}
+.tog button{position:relative;z-index:1;border:0;background:none;color:var(--ink);font:600 14px Manrope,sans-serif;min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:color .3s}
+.tog button[aria-pressed=true]{color:#fff}
+.tog .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:linear-gradient(135deg,#ff3b47,#b30b15);box-shadow:0 4px 14px -4px #e3141f;transition:transform .45s cubic-bezier(.5,1.6,.4,1),width .45s}
+nav{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top))}
+.burg{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
+.burg i{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .35s,opacity .25s}
+.bar.open .burg i:nth-child(1){transform:translateY(6px) rotate(45deg)}.bar.open .burg i:nth-child(2){opacity:0}.bar.open .burg i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:820px){
+ nav .bar{border-radius:26px;gap:8px;padding:6px 6px 6px 14px}
+ .burg{display:flex;order:2}.tog{order:1}
+ .links{order:3;width:100%;flex-direction:column;gap:4px;max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1),padding .3s}
+ .bar.open .links{max-height:320px;padding:6px 0 4px}
+ .links a{padding:14px 16px;font-size:17px;border-radius:16px}
+}
+@media(max-width:480px){.logo>span{font-size:13px}.tog .t{display:none}.tog button{padding:0 11px}.logo svg{width:30px;height:30px}}
+</style>
+<nav>
+  <div class="bar glass">
+    <a class="logo" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a63"/><stop offset="1" stop-color="#a00a13"/></linearGradient></defs><rect width="34" height="34" rx="11" fill="url(#lg)"/><path d="M8 9 L17 17 L8 25Z" fill="#fff" opacity=".95"/><path d="M19 12h7M19 17h7M19 22h7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>CzechRepublic<span style="color:var(--hot)">RP</span></span>
+    </a>
+    <div class="links">
+      <a href="#pripojeni">Připojení</a><a href="#frakce">Frakce</a><a href="#pravidla">Pravidla</a><a href="#faq">FAQ</a>
+    </div>
+    <button class="burg" id="burg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <div class="tog" role="group" aria-label="Motiv stránky">
+      <span class="knob" id="knob"></span>
+      <button id="t-light" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="t">Světlý</span></button>
+      <button id="t-dark" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span class="t">Tmavý</span></button>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;font-weight:600;font-size:14px;margin-bottom:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff3b47;box-shadow:0 0 0 0 #ff3b47;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #ff3b4700}100%{box-shadow:0 0 0 0 #ff3b4700}}
+.hero h1{font-size:clamp(40px,6.4vw,78px);background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,var(--hot) 50%,var(--ink) 60%,var(--ink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%{background-position:100% 0}100%{background-position:-50% 0}}
+.hero p{font-size:18px;color:var(--mute);max-width:52ch;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn:not(.red){background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tags span{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;background:var(--glass);border:1px solid var(--edge)}
+.scene{position:relative;padding:14px;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.scene svg{display:block;width:100%;height:auto;border-radius:16px}
+.badge{position:absolute;padding:12px 16px;border-radius:18px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center}
+.badge small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.badge{transform:translateZ(60px)}
+.b-a{left:-22px;bottom:34px;animation:float 6s ease-in-out -2s infinite}
+.b-b{right:-16px;top:28px;animation:float 8s ease-in-out -4s infinite}
+.badge .ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ff3b47,#b30b15);color:#fff}
+.siren{animation:blink .8s steps(1) infinite}.siren2{animation:blink .8s steps(1) .4s infinite}
+@keyframes blink{50%{opacity:.1}}
+.star{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
+.car{animation:drive 14s linear infinite}@keyframes drive{from{transform:translateX(-220px)}to{transform:translateX(600px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.b-a{left:6px}.b-b{right:6px}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="rv">
+      <div class="pill glass"><span class="dot"></span>Český FiveM roleplay · zdarma</div>
+      <h1>Život v Česku. Tvůj příběh.</h1>
+      <p>CzechRepublicRP je český FiveM roleplay server zdarma. Staň se policistou, záchranářem, mechanikem nebo podnikatelem a piš vlastní příběh s komunitou, která hraje férově.</p>
+      <div class="cta">
+        <a class="btn red" href="#pripojeni">Jak se připojit</a>
+        <a class="btn" href="https://discord.gg/6UbQJVXxrP" rel="noopener">Discord komunita</a>
+      </div>
+      <div class="tags"><span>Zdarma</span><span>Česky</span><span>Serious RP</span><span>Whitelist přes Discord</span></div>
+    </div>
+    <div class="rv" style="perspective:1100px">
+     <div class="tb" id="tb" style="position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)">
+      <div class="scene glass">
+        <svg viewBox="0 0 560 400" aria-label="Noční panorama města s hradem, mostem a projíždějícím policejním autem">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0205"/><stop offset=".6" stop-color="#6b0710"/><stop offset="1" stop-color="#e3141f"/></linearGradient>
+            <radialGradient id="moon"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffd0d4"/><stop offset="1" stop-color="#ffd0d400"/></radialGradient>
+            <linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a0710"/><stop offset="1" stop-color="#140103"/></linearGradient>
+          </defs>
+          <rect width="560" height="400" fill="url(#sky)"/>
+          <circle cx="440" cy="80" r="60" fill="url(#moon)" opacity=".7"/><circle cx="440" cy="80" r="24" fill="#ffe6e8"/>
+          <g fill="#fff"><circle class="star" cx="60" cy="40" r="1.6"/><circle class="star" cx="140" cy="70" r="1.2" style="animation-delay:-1s"/><circle class="star" cx="230" cy="30" r="1.5" style="animation-delay:-2s"/><circle class="star" cx="320" cy="60" r="1.1" style="animation-delay:-.5s"/><circle class="star" cx="520" cy="150" r="1.3" style="animation-delay:-1.5s"/><circle class="star" cx="370" cy="25" r="1.4" style="animation-delay:-2.4s"/></g>
+          <path d="M0 230 L60 210 L130 225 L210 190 L280 212 L360 185 L440 210 L520 192 L560 205 V400 H0Z" fill="#3d040a"/>
+          <g fill="#200205">
+            <rect x="150" y="170" width="260" height="70"/>
+            <path d="M250 170 L268 80 L286 170Z"/><rect x="258" y="120" width="20" height="50"/>
+            <path d="M310 170 L321 110 L332 170Z"/><path d="M340 170 L351 110 L362 170Z"/>
+            <path d="M190 170 L199 136 L208 170Z"/>
+            <rect x="20" y="205" width="70" height="50"/><path d="M20 205 L55 178 L90 205Z"/>
+            <rect x="440" y="195" width="60" height="60"/><path d="M452 195 L470 150 L488 195Z"/>
+            <rect x="505" y="210" width="55" height="45"/>
+          </g>
+          <g fill="#ffcf6b"><rect x="170" y="190" width="5" height="7"/><rect x="190" y="205" width="5" height="7"/><rect x="300" y="195" width="5" height="7"/><rect x="380" y="190" width="5" height="7"/><rect x="36" y="220" width="5" height="7"/><rect x="66" y="230" width="5" height="7"/><rect x="460" y="215" width="5" height="7"/><rect x="520" y="225" width="5" height="7"/></g>
+          <rect y="255" width="560" height="145" fill="url(#river)"/>
+          <path d="M0 262 Q80 226 160 262 Q240 226 320 262 Q400 226 480 262 Q520 244 560 252" fill="none" stroke="#7a0812" stroke-width="9"/>
+          <g fill="#7a0812"><rect x="155" y="240" width="9" height="26"/><rect x="315" y="240" width="9" height="26"/><rect x="475" y="240" width="9" height="26"/></g>
+          <g opacity=".35" fill="#ffcf6b"><rect x="168" y="280" width="4" height="30"/><rect x="298" y="282" width="4" height="24"/><rect x="380" y="280" width="4" height="34"/><rect x="460" y="284" width="4" height="22"/></g>
+          <rect y="330" width="560" height="70" fill="#120103"/>
+          <g fill="#ffffff30"><rect x="20" y="364" width="50" height="4"/><rect x="130" y="364" width="50" height="4"/><rect x="240" y="364" width="50" height="4"/><rect x="350" y="364" width="50" height="4"/><rect x="460" y="364" width="50" height="4"/></g>
+          <g class="car">
+            <g transform="translate(0 322)">
+              <ellipse cx="60" cy="2" rx="70" ry="26" fill="#2f7bff" opacity=".28" class="siren"/>
+              <ellipse cx="60" cy="2" rx="70" ry="26" fill="#ff2a36" opacity=".28" class="siren2"/>
+              <path d="M124 24 L210 12 L210 42 Z" fill="#fff2c4" opacity=".22"/>
+              <path d="M0 28 L10 12 L30 6 L80 6 L100 14 L120 18 L124 32 L0 32Z" fill="#eef2f8"/>
+              <rect x="0" y="20" width="124" height="6" fill="#11457e"/>
+              <rect x="44" y="0" width="14" height="6" rx="2" fill="#2f7bff" class="siren"/>
+              <rect x="58" y="0" width="14" height="6" rx="2" fill="#ff2a36" class="siren2"/>
+              <circle cx="26" cy="34" r="9" fill="#111"/><circle cx="98" cy="34" r="9" fill="#111"/>
+              <path d="M36 8 L46 8 L46 16 L28 16Z M52 8 L80 8 L94 16 L52 16Z" fill="#9fb6cf"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="badge glass b-a"><span class="ico">★</span><div>Serious RP<small>Realistické frakce</small></div></div>
+      <div class="badge glass b-b"><span class="ico">0</span><div>0 Kč<small>Navždy zdarma</small></div></div>
+     </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tick{padding:10px 0 20px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.tick .row{display:flex;gap:14px;width:max-content;animation:tk 38s linear infinite}
+.tick:hover .row{animation-play-state:paused}
+.tick span{display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;font:700 15px Unbounded,sans-serif;white-space:nowrap}
+.tick span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot)}
+@keyframes tk{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" aria-hidden="true"><div class="row" id="tk"></div></div>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:30px}
+.step{padding:26px;position:relative;overflow:hidden}
+.num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,#ff3b47,#b30b15);color:#fff;font:700 18px Unbounded,sans-serif;margin-bottom:14px;box-shadow:0 8px 20px -6px #e3141f}
+.step p,.lead{margin:0;color:var(--mute)}
+.lead{max-width:62ch}
+.conn{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;padding:10px 10px 10px 22px;border-radius:999px}
+.conn code{font:600 16px ui-monospace,Menlo,monospace;flex:1 1 220px;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0 22px}
+.tilt{transition:transform .3s,box-shadow .3s,opacity .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),#ffffff40,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tilt:hover::before{opacity:1}.tilt.in:hover{transform:translateY(-6px)}
+@media(max-width:600px){.conn{border-radius:22px;padding:16px}.conn code{text-align:center}.note{margin-left:4px;text-align:center}}
+</style>
+<section id="pripojeni">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Připoj se za pár minut</h2>
+      <p class="lead">Potřebuješ jen legální GTA V a klienta FiveM. Všechno ostatní je zdarma.</p>
+    </div>
+    <div class="steps">
+      <div class="step glass tilt rv"><span class="num">1</span><h3>Nainstaluj FiveM</h3><p>Stáhni klienta z fivem.net a propoj ho se svým účtem Rockstar.</p></div>
+      <div class="step glass tilt rv"><span class="num">2</span><h3>Přidej se na Discord</h3><p>Přečti si pravidla, ověř se a požádej o whitelist v kanálu pro nové hráče.</p></div>
+      <div class="step glass tilt rv"><span class="num">3</span><h3>Vytvoř postavu</h3><p>Připoj se na server, vymysli si jméno, příběh a vyraz do ulic.</p></div>
+    </div>
+    <div class="rv">
+      <div class="conn glass">
+        <code id="cmd">connect cfx.re/join/4gaaelv</code>
+        <button class="btn red" id="copy">Kopírovat</button>
+        <a class="btn" href="https://cfx.re/join/4gaaelv" rel="noopener">Otevřít ve FiveM</a>
+      </div>
+      <p class="note">Příkaz vlož do konzole FiveM (klávesa F8).</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:30px}
+.card{padding:26px;position:relative;overflow:hidden}
+.card .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(135deg,#ff3b47,#9c0a13);box-shadow:0 10px 24px -8px #e3141f,inset 0 1px 0 #ffffff70}
+.card .ic svg{width:28px;height:28px}
+.card p{margin:0;color:var(--mute)}
+.card .glow{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--b1);filter:blur(40px);opacity:.35;transition:opacity .4s}
+.card:hover .glow{opacity:.7}
+</style>
+<section id="frakce">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Vyber si, kým budeš</h2>
+      <p class="lead">Státní složky i civilní život. Každá frakce má vlastní vedení, výcvik a náborový proces na Discordu.</p>
+    </div>
+    <div class="grid" id="fr"></div>
+  </div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:30px 0 0;padding:0;list-style:none;counter-reset:r}
+.rules li{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:20px;position:relative;overflow:hidden}
+.rules li::after{counter-increment:r;content:counter(r,decimal-leading-zero);font:800 28px/1 Unbounded,sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--hot);order:-1;min-width:50px}
+.rules strong{display:block;margin-bottom:2px}.rules span{color:var(--mute);font-size:15px}
+</style>
+<section id="pravidla">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Základní pravidla</h2>
+      <p class="lead">Zkrácený přehled. Úplná pravidla najdeš na Discordu a jejich znalost je podmínkou whitelistu.</p>
+    </div>
+    <ol class="rules" id="rl"></ol>
+  </div>
+</section>
+
+<style>
+.faqbox{padding:10px 26px;margin-top:26px}
+details{border-bottom:1px solid var(--edge)}details:last-child{border:0}
+summary{cursor:pointer;font:700 18px Manrope,sans-serif;padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--glass2);border:1px solid var(--edge);color:var(--hot);font-size:20px;transition:transform .35s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--mute);max-width:70ch;animation:open .4s ease}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}}
+</style>
+<section id="faq">
+  <div class="wrap" style="max-width:880px">
+    <h2 class="rv">Časté dotazy</h2>
+    <div class="faqbox glass rv" id="fq"></div>
+  </div>
+</section>
+
+<style>
+.join .box{text-align:center;padding:clamp(36px,6vw,72px) 24px;position:relative;overflow:hidden;border-radius:32px;isolation:isolate}
+.join .box::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent,#e3141f55,transparent 40%,#ff8a9155,transparent 70%);animation:spin 12s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.join p{color:var(--mute);max-width:52ch;margin:0 auto 26px}
+footer{padding:30px 0 40px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+<section class="join">
+  <div class="wrap">
+    <div class="box glass rv">
+      <h2>Město na tebe čeká</h2>
+      <p>Přidej se na Discord, získej whitelist a začni hrát ještě dnes. Vstup je a vždy bude zdarma.</p>
+      <a class="btn red" href="https://discord.gg/6UbQJVXxrP" rel="noopener">Vstoupit na Discord</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 CzechRepublicRP · Komunitní server, není spojen s Rockstar Games ani Cfx.re.</span>
+    <a href="#top">Zpět nahoru ↑</a>
+  </div>
+</footer>
+
+<script>
+{
+const root=document.documentElement;
+const L=document.getElementById('t-light'),D=document.getElementById('t-dark'),K=document.getElementById('knob');
+function knob(){const b=root.dataset.theme==='dark'?D:L;K.style.width=b.offsetWidth+'px';K.style.transform=`translateX(${b.offsetLeft-4}px)`}
+function apply(t){root.dataset.theme=t;L.setAttribute('aria-pressed',t==='light');D.setAttribute('aria-pressed',t==='dark');knob();try{localStorage.setItem('czrp-theme',t)}catch(e){}}
+let saved=null;try{saved=localStorage.getItem('czrp-theme')}catch(e){}
+apply(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+L.addEventListener('click',()=>apply('light'));D.addEventListener('click',()=>apply('dark'));
+addEventListener('resize',knob);
+const bar=document.querySelector('nav .bar'),burg=document.getElementById('burg');
+burg.addEventListener('click',()=>{const o=bar.classList.toggle('open');burg.setAttribute('aria-expanded',o)});
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{bar.classList.remove('open');burg.setAttribute('aria-expanded','false')}));if(document.fonts)document.fonts.ready.then(knob);
+
+const ic={
+police:'<path d="M14 2 L24 6 V13 C24 20 19 25 14 27 C9 25 4 20 4 13 V6Z" fill="#fff"/><path d="M14 9 l1.8 3.6 4 .6-2.9 2.8.7 4L14 18.1 10.4 20l.7-4-2.9-2.8 4-.6Z" fill="#c20d18"/>',
+ems:'<path d="M10 3h8v7h7v8h-7v7h-8v-7H3v-8h7Z" fill="#fff"/>',
+fire:'<path d="M14 2c2 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2.5-6 3.5-9 1.3 2 2 3.4 2 5.4 2-2.6 2.5-6 2.5-11.4Z" fill="#fff"/>',
+mech:'<path d="M20 3a6 6 0 0 0-6.6 7.6L3.6 20.4a2.6 2.6 0 0 0 3.7 3.7l9.8-9.8A6 6 0 0 0 24.6 7.7l-3.6 3.6-3.4-.7-.7-3.4Z" fill="#fff"/>',
+biz:'<rect x="3" y="9" width="22" height="15" rx="3" fill="#fff"/><path d="M10 9V6.5A2 2 0 0 1 12 4.5h4a2 2 0 0 1 2 2V9" stroke="#fff" stroke-width="2.2" fill="none"/><rect x="3" y="14" width="22" height="2.4" fill="#c20d18"/>',
+gang:'<path d="M4 20 L6.5 8 L10.5 14.5 L14 4 L17.5 14.5 L21.5 8 L24 20Z" fill="#fff"/><rect x="4" y="21.5" width="20" height="3.5" rx="1.5" fill="#fff"/>'
+};
+const fr=[
+['police','Policie ČR','Hlídky, vyšetřování, zásahová jednotka i dopravní policie. Výcvik a hodnosti podle reálné struktury.'],
+['ems','Záchranná služba','Výjezdy k nehodám, ošetřování a nemocnice. Zachraňuj životy na silnici i v ulicích.'],
+['fire','Hasiči','Požáry, technické zásahy a vyprošťování. Spolupráce s policií a záchrankou.'],
+['mech','Autoservis','Opravy, tuning a odtahovka. Bez dobrého mechanika se město zastaví.'],
+['biz','Podnikání','Vlastní bar, autobazar nebo realitka. Najímej zaměstnance a buduj firmu.'],
+['gang','Organizace','Kriminální podsvětí s promyšleným RP. Vstup jen přes schválenou žádost.']
+];
+document.getElementById('fr').innerHTML=fr.map(([i,h,p])=>`<div class="card glass tilt rv"><span class="glow"></span><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true">${ic[i]}</svg></div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const rl=[
+['Respektuj ostatní','Žádné urážky, rasismus ani toxické chování mimo RP.'],
+['Žádný RDM a VDM','Nezabíjej ani nepřejížděj hráče bez RP důvodu.'],
+['Žádný metagaming','Nepoužívej informace z Discordu nebo streamu ve hře.'],
+['Hraj realisticky','Ceň si života postavy (Fear RP) a nedělej nemožné kousky.'],
+['Žádné cheaty a bugy','Zneužití chyb nebo modmenu znamená trvalý ban.'],
+['Spory řeš přes ticket','Ve hře zůstaň v roli, stížnost podej na Discordu.']
+];
+document.getElementById('rl').innerHTML=rl.map(([a,b])=>`<li class="glass tilt rv"><div><strong>${a}</strong><span>${b}</span></div></li>`).join('');
+
+const fq=[
+['Je hraní opravdu zdarma?','Ano. Server je zdarma a nic nemusíš kupovat. Potřebuješ jen vlastní legální kopii GTA V.'],
+['Jak získám whitelist?','Připoj se na Discord, přečti si pravidla a vyplň žádost. Tým ji projde a pozve tě na krátký pohovor.'],
+['Musím mít mikrofon?','Ano, hlasová komunikace je základ roleplaye. Mikrofon by měl být čistý a bez ruchů.'],
+['Od kolika let můžu hrát?','Věkovou hranici a další podmínky najdeš v úplných pravidlech na Discordu.'],
+['Jak se přidám k policii nebo záchrance?','Nábory vypisují vedení frakcí na Discordu. Sleduj kanál s oznámeními a podej přihlášku.']
+];
+document.getElementById('fq').innerHTML=fq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(sib.indexOf(el)%6)*90+'ms';io.observe(el)});
+}else els.forEach(el=>el.classList.add('in'));
+els.forEach(el=>el.addEventListener('transitionend',()=>{el.style.transitionDelay='0ms'},{once:true}));
+
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.tilt');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--x',(e.clientX-r.left)+'px');t.style.setProperty('--y',(e.clientY-r.top)+'px')});
+
+const words=['Policie ČR','Záchranná služba','Hasiči','Autoservis','Podnikání','Organizace','Serious RP','Zdarma','Česká komunita'];
+const half=words.map(w=>`<span class="glass">${w}</span>`).join('');
+document.getElementById('tk').innerHTML=half+half;
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover: hover) and (pointer: fine)').matches;
+const cur=document.getElementById('cur');let cx=innerWidth/2,cy=innerHeight/3,tx=cx,ty=cy;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+const prog=document.getElementById('prog');
+function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)}
+if(!reduce)loop();
+const secs=[...document.querySelectorAll('section[id]')],nl=[...document.querySelectorAll('.links a')];
+function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;let cur2='';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)cur2=s.id;nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur2))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const tb=document.getElementById('tb');
+if(!reduce){tb.parentElement.addEventListener('pointermove',e=>{const r=tb.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tb.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`});tb.parentElement.addEventListener('pointerleave',()=>{tb.style.transform=''})}
+
+document.querySelectorAll('.btn').forEach(b=>{
+ b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),700)});
+ if(!reduce&&b.classList.contains('red')){b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})}
+});
+
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);btn.textContent='Zkopírováno ✓'}catch(e){btn.textContent='Označ a zkopíruj ručně'}setTimeout(()=>btn.textContent='Kopírovat',2000)});
+}
+</script>
+</body>
+</html>
