@@ -104,7 +104,7 @@ nav{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-in
       <span>CzechRepublic<span style="color:var(--hot)">RP</span></span>
     </a>
     <div class="links">
-      <a href="#pripojeni">Připojení</a><a href="#frakce">Frakce</a><a href="#pravidla">Pravidla</a><a href="#faq">FAQ</a>
+      <a href="#novinky">Novinky</a><a href="#pripojeni">Připojení</a><a href="#frakce">Frakce</a><a href="#pravidla">Pravidla</a><a href="#tym">Tým</a><a href="#faq">FAQ</a>
     </div>
     <button class="burg" id="burg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
     <div class="tog" role="group" aria-label="Motiv stránky">
@@ -119,6 +119,7 @@ nav{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-in
 .hero{padding:64px 0 40px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;font-weight:600;font-size:14px;margin-bottom:18px}
+.pill.on .dot{background:#2fdc7a;box-shadow:0 0 0 0 #2fdc7a;animation:pulseg 2s infinite}@keyframes pulseg{70%{box-shadow:0 0 0 10px #2fdc7a00}100%{box-shadow:0 0 0 0 #2fdc7a00}}
 .dot{width:10px;height:10px;border-radius:50%;background:#ff3b47;box-shadow:0 0 0 0 #ff3b47;animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px #ff3b4700}100%{box-shadow:0 0 0 0 #ff3b4700}}
 .hero h1{font-size:clamp(40px,6.4vw,78px);background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,var(--hot) 50%,var(--ink) 60%,var(--ink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite}
@@ -146,7 +147,7 @@ nav{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-in
 <header class="hero" id="top">
   <div class="wrap">
     <div class="rv">
-      <div class="pill glass"><span class="dot"></span>Český FiveM roleplay · zdarma</div>
+      <div class="pill glass" id="stat"><span class="dot"></span><span id="stxt">Český FiveM roleplay · zdarma</span></div>
       <h1>Život v Česku. Tvůj příběh.</h1>
       <p>CzechRepublicRP je český FiveM roleplay server zdarma. Staň se policistou, záchranářem, mechanikem nebo podnikatelem a piš vlastní příběh s komunitou, která hraje férově.</p>
       <div class="cta">
@@ -230,6 +231,33 @@ nav{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-in
 .tilt:hover::before{opacity:1}.tilt.in:hover{transform:translateY(-6px)}
 @media(max-width:600px){.conn{border-radius:22px;padding:16px}.conn code{text-align:center}.note{margin-left:4px;text-align:center}}
 </style>
+<style>
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:30px}
+.post{padding:24px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.post.big{grid-column:1/-1;padding:clamp(24px,4vw,40px)}
+.post.big h3{font-size:clamp(22px,3vw,32px)}
+.post.big p{font-size:17px;max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--mute)}
+.tag{padding:4px 12px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#ff3b47,#b30b15);box-shadow:0 4px 12px -4px #e3141f}
+.tag.ev{background:linear-gradient(135deg,#ff9a3c,#d4111e)}.tag.nb{background:linear-gradient(135deg,#3a6fd8,#11457e);box-shadow:0 4px 12px -4px #11457e}
+.post h3{margin:0}.post p{margin:0;color:var(--mute)}
+.new{display:inline-flex;align-items:center;gap:6px;color:var(--hot)}.new::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse2 1.6s infinite}
+@keyframes pulse2{50%{opacity:.25}}
+.more{margin-top:22px;text-align:center}
+.small{font-size:13px;color:var(--mute);margin:12px 0 0}
+</style>
+<section id="novinky">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Novinky</h2>
+      <p class="lead">Updaty serveru, eventy a nábory na jednom místě.</p>
+    </div>
+    <div class="news" id="nw"></div>
+    <div class="more"><button class="btn" id="nwmore" hidden>Zobrazit starší novinky</button></div>
+    <p class="small">Ukázkové příspěvky – uprav je v souboru index.html v seznamu NOVINKY.</p>
+  </div>
+</section>
+
 <section id="pripojeni">
   <div class="wrap">
     <div class="rv">
@@ -297,6 +325,25 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 18px;color:var(--mute);max-width:70ch;animation:open .4s ease}
 @keyframes open{from{opacity:0;transform:translateY(-6px)}}
 </style>
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:30px}
+.mem{padding:24px;text-align:center;position:relative;overflow:hidden}
+.av{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font:700 28px Unbounded,sans-serif;color:#fff;background:linear-gradient(135deg,#ff3b47,#7a0812);box-shadow:0 12px 30px -10px #e3141f,inset 0 2px 0 #ffffff60;position:relative}
+.av::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;background:conic-gradient(from 0deg,#ff3b47,#ff8a91,transparent 60%,#ff3b47) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);animation:spin 6s linear infinite}
+.mem h3{margin:0 0 4px}.role{display:inline-block;font-size:13px;font-weight:700;color:var(--hot);margin-bottom:8px}
+.mem p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section id="tym">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Náš tým</h2>
+      <p class="lead">Lidé, kteří server staví a starají se o férovou hru. S čímkoli se na ně obrať přes ticket na Discordu.</p>
+    </div>
+    <div class="team" id="tm"></div>
+    <p class="small">Jména doplň v souboru index.html v seznamu TYM.</p>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap" style="max-width:880px">
     <h2 class="rv">Časté dotazy</h2>
@@ -321,6 +368,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
   </div>
 </section>
+<style>
+.top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.5,1.6,.4,1)}
+.top.show{opacity:1;transform:none;pointer-events:auto}
+</style>
+<button class="top glass" id="top" aria-label="Zpět nahoru"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <footer>
   <div class="wrap">
     <span>© 2026 CzechRepublicRP · Komunitní server, není spojen s Rockstar Games ani Cfx.re.</span>
@@ -330,6 +382,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <script>
 {
+/* ===== NOVINKY – nejnovější dej nahoru. typ: "update", "event" nebo "nabor" ===== */
+const NOVINKY=[
+ {datum:'2026-12-16',typ:'update',nadpis:'Spouštíme nový web',text:'CzechRepublicRP má nový web. Najdeš tu návod na připojení, pravidla, frakce a od teď i všechny novinky ze serveru.'},
+ {datum:'2026-12-20',typ:'event',nadpis:'Vánoční event na náměstí',text:'Vánoční trhy, soutěže a dárky pro všechny hráče. Sleduj Discord, kde zveřejníme přesný čas.'},
+ {datum:'2026-12-10',typ:'nabor',nadpis:'Nábor do Policie ČR',text:'Policie hledá nové strážníky. Přihlášku podáš v kanálu náborů na Discordu, výcvik proběhne o víkendu.'},
+ {datum:'2026-12-01',typ:'update',nadpis:'Nová auta a úpravy ekonomiky',text:'Přibyla nová vozidla v autosalonu a upravili jsme ceny v obchodech, aby hra byla vyváženější.'}
+];
+/* ===== TYM – jméno, role a krátký popis ===== */
+const TYM=[
+ {jmeno:'Doplň jméno',role:'Majitel',popis:'Vede server a rozhoduje o jeho směru.'},
+ {jmeno:'Doplň jméno',role:'Vedení',popis:'Stará se o pravidla, frakce a tým.'},
+ {jmeno:'Doplň jméno',role:'Developer',popis:'Skripty, mapy a nové funkce serveru.'},
+ {jmeno:'Doplň jméno',role:'Admin',popis:'Řeší tickety a dohlíží na férovou hru.'}
+];
+const CFX='4gaaelv';
+/* ================================================================================ */
 const root=document.documentElement;
 const L=document.getElementById('t-light'),D=document.getElementById('t-dark'),K=document.getElementById('knob');
 function knob(){const b=root.dataset.theme==='dark'?D:L;K.style.width=b.offsetWidth+'px';K.style.transform=`translateX(${b.offsetLeft-4}px)`}
@@ -409,6 +477,37 @@ document.querySelectorAll('.btn').forEach(b=>{
  b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),700)});
  if(!reduce&&b.classList.contains('red')){b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})}
 });
+
+const tn={update:['Update',''],event:['Event','ev'],nabor:['Nábor','nb']};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('cs-CZ',{day:'numeric',month:'long',year:'numeric'})};
+const now=new Date();
+const posts=[...NOVINKY].sort((a,b)=>b.datum.localeCompare(a.datum));
+const nw=document.getElementById('nw'),more=document.getElementById('nwmore');
+function card(n,i){const [lab,cl]=tn[n.typ]||tn.update;const [y,m,d]=n.datum.split('-').map(Number);const age=(now-new Date(y,m-1,d))/864e5;
+ return `<article class="post glass tilt rv in${i===0?' big':''}"><div class="meta"><span class="tag ${cl}">${lab}</span><span>${fmt(n.datum)}</span>${age<7&&age>-60?'<span class="new">Nové</span>':''}</div><h3>${esc(n.nadpis)}</h3><p>${esc(n.text)}</p></article>`}
+let all=false;
+function drawNews(){nw.innerHTML=posts.slice(0,all?posts.length:4).map(card).join('');more.hidden=all||posts.length<=4}
+more.addEventListener('click',()=>{all=true;drawNews()});
+drawNews();
+
+document.getElementById('tm').innerHTML=TYM.map(t=>`<div class="mem glass tilt rv in"><div class="av">${esc((t.jmeno.trim()[0]||'?').toUpperCase())}</div><span class="role">${esc(t.role)}</span><h3>${esc(t.jmeno)}</h3><p>${esc(t.popis)}</p></div>`).join('');
+
+const topb=document.getElementById('top');
+topb.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+addEventListener('scroll',()=>topb.classList.toggle('show',scrollY>700),{passive:true});
+
+async function status(){
+ const pill=document.getElementById('stat'),tx=document.getElementById('stxt');
+ try{
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
+  const res=await fetch('https://servers-frontend.fivem.net/api/servers/single/'+CFX,{signal:ctl.signal});
+  if(!res.ok)throw 0;const j=await res.json();const d=j.Data||j.data;if(!d)throw 0;
+  const n=Number(d.clients??(d.players||[]).length)||0,m=Number(d.sv_maxclients??d.svMaxclients)||0;
+  pill.classList.add('on');tx.textContent=`Server online · ${n}${m?' / '+m:''} hráčů`;
+ }catch(e){}
+}
+status();setInterval(status,60000);
 
 const btn=document.getElementById('copy');
 btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);btn.textContent='Zkopírováno ✓'}catch(e){btn.textContent='Označ a zkopíruj ručně'}setTimeout(()=>btn.textContent='Kopírovat',2000)});
