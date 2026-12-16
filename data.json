@@ -22,7 +22,8 @@
   "odznak2text": "Navždy zdarma",
   "obrazek": "",
   "pas": "Policie ČR, Záchranná služba, Hasiči, Autoservis, Podnikání, Organizace, Serious RP, Zdarma, Česká komunita",
-  "zobrazitPas": true
+  "zobrazitPas": true,
+  "zobrazitStaty": true
  },
  "sekce": {
   "novinky": {

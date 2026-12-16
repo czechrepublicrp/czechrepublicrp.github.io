@@ -29,7 +29,15 @@ section{padding:80px 0;position:relative}html{scroll-padding-top:96px;scroll-beh
 .tilt{position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,opacity .8s cubic-bezier(.2,.7,.2,1),filter .8s}
 .tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),#ffffff40,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
 .tilt:hover::before{opacity:1}.tilt.in:hover{transform:translateY(-6px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none;filter:none}}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.tilt:not(li)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 62%,var(--a4) 78%,var(--a1) 88%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .4s;animation:rot 3.2s linear infinite;pointer-events:none}
+.tilt:not(li):hover::after{opacity:1}
+@keyframes rot{to{--ang:360deg}}
+.rv h2{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1) .1s,transform 1.1s cubic-bezier(.2,.7,.2,1) .1s}
+.rv.in h2{clip-path:inset(-10% -5% -20% -5%);transform:none}
+@keyframes up{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.stg{opacity:0}.ready .stg{animation:up 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0)*110ms + .35s)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none;filter:none}.rv h2{clip-path:none;transform:none}.stg{opacity:1}.splash{display:none}}
 </style>
 </head>
 <body class="ld">
@@ -40,6 +48,8 @@ section{padding:80px 0;position:relative}html{scroll-padding-top:96px;scroll-beh
 .bg i:nth-child(1){width:55vmax;height:55vmax;background:var(--b1);left:-15vmax;top:-15vmax}
 .bg i:nth-child(2){width:45vmax;height:45vmax;background:var(--b2);right:-12vmax;top:20vh;animation-duration:28s;animation-direction:alternate-reverse}
 .bg i:nth-child(3){width:35vmax;height:35vmax;background:var(--b3);left:30vw;bottom:-18vmax;animation-duration:24s;opacity:.5}
+.bg i:nth-child(4){width:28vmax;height:28vmax;background:var(--a4);left:55vw;top:-10vmax;animation-duration:30s;opacity:.35}
+.bg{will-change:transform}
 .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,transparent,var(--bg) 85%);opacity:.55}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,6vh) scale(1.15)}100%{transform:translate(-6vw,10vh) scale(.95)}}
 body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -49,12 +59,28 @@ body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;o
 @keyframes rip{to{transform:scale(4);opacity:0}}
 @media (hover:none){.cur{display:none}}
 </style>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<style>
+.splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);transition:clip-path 1s cubic-bezier(.7,0,.2,1),opacity .4s .8s;clip-path:circle(150% at 50% 50%)}
+.splash.out{clip-path:circle(0% at 50% 50%);opacity:0;pointer-events:none}
+.splash div{display:grid;justify-items:center;gap:18px}
+.splash .lg{width:76px;height:76px;border-radius:24px;background:var(--grad);display:grid;place-items:center;box-shadow:0 20px 60px -10px var(--a);animation:pop 1.2s cubic-bezier(.5,1.6,.4,1) both,breathe 2s ease-in-out 1.2s infinite}
+.splash .lg svg{width:40px;height:40px}
+.splash b{font:700 18px Unbounded,sans-serif;letter-spacing:.02em;animation:up .8s .3s both}
+.splash i{display:block;width:140px;height:3px;border-radius:3px;background:var(--glass2);overflow:hidden;position:relative}
+.splash i::after{content:"";position:absolute;inset:0;width:40%;border-radius:3px;background:var(--grad);animation:load 1s ease-in-out infinite}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+@keyframes breathe{50%{box-shadow:0 20px 80px 0 var(--a)}}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+</style>
+<div class="splash" id="splash" aria-hidden="true"><div><span class="lg"><svg viewBox="0 0 34 34"><path d="M8 9 L17 17 L8 25Z" fill="#fff"/><path d="M19 12h7M19 17h7M19 22h7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span><b id="spn"></b><i></i></div></div>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="cur" id="cur" aria-hidden="true"></div><div class="prog" id="prog" aria-hidden="true"></div>
 
 <style>
 nav{position:sticky;top:max(12px,env(safe-area-inset-top));z-index:20;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
-nav .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 8px 8px 16px;border-radius:999px}
+nav .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 8px 8px 16px;border-radius:999px;transition:max-width .6s cubic-bezier(.2,.7,.2,1),padding .4s,box-shadow .4s}
+nav.sc .bar{max-width:1080px;box-shadow:inset 0 1px 0 #ffffff55,0 24px 60px -18px var(--shade)}
+nav{transition:top .4s}
 .logo{display:flex;align-items:center;gap:10px;font:700 16px Unbounded,sans-serif;text-decoration:none;margin-inline-end:auto}
 .logo svg,.logo img{width:34px;height:34px;border-radius:11px;object-fit:cover;filter:drop-shadow(0 4px 10px var(--glow))}
 .logo b{color:var(--hot);font-weight:700}
@@ -98,7 +124,10 @@ nav .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px
 .dot{width:10px;height:10px;border-radius:50%;background:var(--a1);animation:pulse 2s infinite}
 .pill.on .dot{background:#2fdc7a}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 50%,transparent)}70%{box-shadow:0 0 0 10px transparent}}
-.hero h1{font-size:clamp(40px,6.4vw,78px);background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,var(--hot) 50%,var(--ink) 60%,var(--ink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite}
+.hero h1{font-size:clamp(40px,6.4vw,80px);letter-spacing:-.02em}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em .08em;margin:0 -.04em -.08em}
+.hero h1 .w>span{display:inline-block;transform:translateY(115%) rotate(6deg);background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,var(--hot) 50%,var(--ink) 60%,var(--ink) 100%);background-size:250% 100%;background-attachment:fixed;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite}
+.ready .hero h1 .w>span{transform:none;transition:transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*70ms + .25s)}
 @keyframes sheen{0%{background-position:100% 0}100%{background-position:-50% 0}}
 .hero p{font-size:18px;color:var(--mute);max-width:52ch;margin:0 0 26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -121,19 +150,32 @@ nav .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.hero .wrap>.rv:first-child{text-align:center}.hero .wrap p{margin-inline:auto}.cta,.tags{justify-content:center}.scene{max-width:620px;margin:0 auto}.b-a{left:6px}.b-b{right:6px}}
 @media(max-width:600px){section{padding:52px 0}.wrap{padding:0 16px}h3{font-size:17px}.hero p{font-size:16.5px}.cta .btn{flex:1 1 100%}.badge{padding:8px 12px;font-size:13px;border-radius:14px}.badge .ico{width:28px;height:28px;border-radius:9px}.badge small{font-size:12px}.b-a{left:4px;bottom:-14px}.b-b{right:4px;top:-14px}.glass{border-radius:20px}.bg i{filter:blur(50px)}}
 </style>
+<style>
+.hero{position:relative;overflow:clip}
+.emb{position:absolute;inset:0;pointer-events:none;z-index:0}
+.emb i{position:absolute;bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:var(--a1);box-shadow:0 0 12px 2px var(--a1);opacity:0;animation:ember var(--t) linear var(--dl) infinite}
+@keyframes ember{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--x),-110vh);opacity:0}}
+.hero .wrap{position:relative;z-index:1}
+.cue{display:flex;justify-content:center;padding-top:34px;position:relative;z-index:1}
+.cue a{width:28px;height:44px;border-radius:16px;border:2px solid var(--mute);display:flex;justify-content:center;padding-top:8px;opacity:.7}
+.cue a::before{content:"";width:4px;height:8px;border-radius:4px;background:var(--hot);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+@media(max-width:860px){.cue{display:none}}
+</style>
 <header class="hero" id="top">
+  <div class="emb" id="emb" aria-hidden="true"></div>
   <div class="wrap">
     <div class="rv">
-      <div class="pill glass" id="stat"><span class="dot"></span><span id="stxt"></span></div>
+      <div class="pill glass stg" id="stat" style="--d:0"><span class="dot"></span><span id="stxt"></span></div>
       <h1 id="hT"></h1>
-      <p id="hP"></p>
-      <div class="cta">
+      <p id="hP" class="stg" style="--d:3"></p>
+      <div class="cta stg" style="--d:4">
         <a class="btn red" href="#pripojeni" id="hB1"></a>
         <a class="btn dc" rel="noopener" id="hB2"></a>
       </div>
-      <div class="tags" id="hTags"></div>
+      <div class="tags stg" id="hTags" style="--d:5"></div>
     </div>
-    <div class="rv" style="perspective:1100px">
+    <div class="stg" style="perspective:1100px;--d:3">
      <div id="tb" style="position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)">
       <div class="scene glass" id="scene">
         <svg viewBox="0 0 560 400" id="city" aria-label="Noční panorama města s hradem, mostem a projíždějícím policejním autem">
@@ -169,7 +211,18 @@ nav .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px
      </div>
     </div>
   </div>
+  <div class="cue stg" style="--d:7"><a href="#staty" aria-label="Posunout dolů"></a></div>
 </header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;padding:10px 0 30px}
+.stat{padding:22px 24px;display:grid;gap:4px}
+.stat b{font:800 clamp(30px,4vw,46px)/1 Unbounded,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-weight:600;font-size:15px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:16px 18px}.stat span{font-size:13.5px}}
+.stat .live{display:inline-flex;align-items:center;gap:6px}.stat .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fdc7a;box-shadow:0 0 10px #2fdc7a;animation:pulse2 1.6s infinite}
+</style>
+<div class="wrap" id="staty"><div class="stats" id="sts"></div></div>
 
 <style>
 .tick{padding:10px 0 20px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -208,6 +261,9 @@ nav .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px
 .step{padding:26px}
 .num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:16px;background:var(--grad);color:#fff;font:700 18px Unbounded,sans-serif;margin-bottom:14px;box-shadow:0 8px 20px -6px var(--a)}
 .step p{margin:0;color:var(--mute)}
+.num{position:relative}.num::after{content:"";position:absolute;inset:-6px;border-radius:20px;border:2px solid var(--a1);opacity:0;animation:ring 2.6s ease-out infinite}
+.step:nth-child(2) .num::after{animation-delay:.8s}.step:nth-child(3) .num::after{animation-delay:1.6s}
+@keyframes ring{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.35);opacity:0}}
 .conn{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;padding:10px 10px 10px 22px;border-radius:999px}
 .conn code{font:600 16px ui-monospace,Menlo,monospace;flex:1 1 220px;overflow-wrap:anywhere}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0 22px}
@@ -320,6 +376,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 @media(max-width:600px){footer .wrap{flex-direction:column;text-align:center;align-items:center}}
 .top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.5,1.6,.4,1)}
 .top.show{opacity:1;transform:none;pointer-events:auto}
+.top .ring{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);transform:rotate(-90deg)}
+.top .ring circle{fill:none;stroke:var(--a);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:var(--p,100)}
 </style>
 <section class="join" id="vyzva">
   <div class="wrap">
@@ -330,7 +388,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 </main>
-<button class="top glass" id="top" aria-label="Zpět nahoru"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<button class="top glass" id="top" aria-label="Zpět nahoru"><svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" pathLength="100"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <footer>
   <div class="wrap">
     <span id="ft"></span>
@@ -340,7 +398,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <script>
 {
-const DEFAULT={"nastaveni": {"nazev": "CzechRepublic", "nazevZvyrazneni": "RP", "barva": "#e3141f", "motiv": "auto", "cfx": "4gaaelv", "discord": "https://discord.gg/6UbQJVXxrP", "logo": "", "paticka": "Komunitní server, není spojen s Rockstar Games ani Cfx.re."}, "uvod": {"stitek": "Český FiveM roleplay · zdarma", "nadpis": "Život v Česku. Tvůj příběh.", "text": "CzechRepublicRP je český FiveM roleplay server zdarma. Staň se policistou, záchranářem, mechanikem nebo podnikatelem a piš vlastní příběh s komunitou, která hraje férově.", "tlacitko1": "Jak se připojit", "tlacitko2": "Discord komunita", "tagy": "Zdarma, Česky, Serious RP, Whitelist přes Discord", "odznak1": "Serious RP", "odznak1text": "Realistické frakce", "odznak2": "0 Kč", "odznak2text": "Navždy zdarma", "obrazek": "", "pas": "Policie ČR, Záchranná služba, Hasiči, Autoservis, Podnikání, Organizace, Serious RP, Zdarma, Česká komunita", "zobrazitPas": true}, "sekce": {"novinky": {"zobrazit": true, "menu": "Novinky", "nadpis": "Novinky", "text": "Updaty serveru, eventy a nábory na jednom místě."}, "pripojeni": {"zobrazit": true, "menu": "Připojení", "nadpis": "Připoj se za pár minut", "text": "Potřebuješ jen legální GTA V a klienta FiveM. Všechno ostatní je zdarma."}, "frakce": {"zobrazit": true, "menu": "Frakce", "nadpis": "Vyber si, kým budeš", "text": "Státní složky i civilní život. Každá frakce má vlastní vedení, výcvik a náborový proces na Discordu."}, "galerie": {"zobrazit": false, "menu": "Galerie", "nadpis": "Galerie", "text": "Momenty z našeho města."}, "pravidla": {"zobrazit": true, "menu": "Pravidla", "nadpis": "Základní pravidla", "text": "Zkrácený přehled. Úplná pravidla najdeš na Discordu a jejich znalost je podmínkou whitelistu."}, "tym": {"zobrazit": true, "menu": "Tým", "nadpis": "Náš tým", "text": "Lidé, kteří server staví a starají se o férovou hru. S čímkoli se na ně obrať přes ticket na Discordu."}, "faq": {"zobrazit": true, "menu": "FAQ", "nadpis": "Časté dotazy", "text": ""}, "vyzva": {"zobrazit": true, "nadpis": "Město na tebe čeká", "text": "Přidej se na Discord, získej whitelist a začni hrát ještě dnes. Vstup je a vždy bude zdarma.", "tlacitko": "Vstoupit na Discord"}}, "kroky": [{"nadpis": "Nainstaluj FiveM", "text": "Stáhni klienta z fivem.net a propoj ho se svým účtem Rockstar."}, {"nadpis": "Přidej se na Discord", "text": "Přečti si pravidla, ověř se a požádej o whitelist v kanálu pro nové hráče."}, {"nadpis": "Vytvoř postavu", "text": "Připoj se na server, vymysli si jméno, příběh a vyraz do ulic."}], "frakce": [{"ikona": "police", "nadpis": "Policie ČR", "text": "Hlídky, vyšetřování, zásahová jednotka i dopravní policie. Výcvik a hodnosti podle reálné struktury."}, {"ikona": "ems", "nadpis": "Záchranná služba", "text": "Výjezdy k nehodám, ošetřování a nemocnice. Zachraňuj životy na silnici i v ulicích."}, {"ikona": "fire", "nadpis": "Hasiči", "text": "Požáry, technické zásahy a vyprošťování. Spolupráce s policií a záchrankou."}, {"ikona": "mech", "nadpis": "Autoservis", "text": "Opravy, tuning a odtahovka. Bez dobrého mechanika se město zastaví."}, {"ikona": "biz", "nadpis": "Podnikání", "text": "Vlastní bar, autobazar nebo realitka. Najímej zaměstnance a buduj firmu."}, {"ikona": "gang", "nadpis": "Organizace", "text": "Kriminální podsvětí s promyšleným RP. Vstup jen přes schválenou žádost."}], "pravidla": [{"nadpis": "Respektuj ostatní", "text": "Žádné urážky, rasismus ani toxické chování mimo RP."}, {"nadpis": "Žádný RDM a VDM", "text": "Nezabíjej ani nepřejížděj hráče bez RP důvodu."}, {"nadpis": "Žádný metagaming", "text": "Nepoužívej informace z Discordu nebo streamu ve hře."}, {"nadpis": "Hraj realisticky", "text": "Ceň si života postavy (Fear RP) a nedělej nemožné kousky."}, {"nadpis": "Žádné cheaty a bugy", "text": "Zneužití chyb nebo modmenu znamená trvalý ban."}, {"nadpis": "Spory řeš přes ticket", "text": "Ve hře zůstaň v roli, stížnost podej na Discordu."}], "faq": [{"otazka": "Je hraní opravdu zdarma?", "odpoved": "Ano. Server je zdarma a nic nemusíš kupovat. Potřebuješ jen vlastní legální kopii GTA V."}, {"otazka": "Jak získám whitelist?", "odpoved": "Připoj se na Discord, přečti si pravidla a vyplň žádost. Tým ji projde a pozve tě na krátký pohovor."}, {"otazka": "Musím mít mikrofon?", "odpoved": "Ano, hlasová komunikace je základ roleplaye. Mikrofon by měl být čistý a bez ruchů."}, {"otazka": "Od kolika let můžu hrát?", "odpoved": "Věkovou hranici a další podmínky najdeš v úplných pravidlech na Discordu."}, {"otazka": "Jak se přidám k policii nebo záchrance?", "odpoved": "Nábory vypisují vedení frakcí na Discordu. Sleduj kanál s oznámeními a podej přihlášku."}], "novinky": [{"datum": "2026-12-20", "typ": "event", "nadpis": "Vánoční event na náměstí", "text": "Vánoční trhy, soutěže a dárky pro všechny hráče. Sleduj Discord, kde zveřejníme přesný čas."}, {"datum": "2026-12-16", "typ": "update", "nadpis": "Spouštíme nový web", "text": "CzechRepublicRP má nový web. Najdeš tu návod na připojení, pravidla, frakce a od teď i všechny novinky ze serveru."}, {"datum": "2026-12-10", "typ": "nabor", "nadpis": "Nábor do Policie ČR", "text": "Policie hledá nové strážníky. Přihlášku podáš v kanálu náborů na Discordu, výcvik proběhne o víkendu."}, {"datum": "2026-12-01", "typ": "update", "nadpis": "Nová auta a úpravy ekonomiky", "text": "Přibyla nová vozidla v autosalonu a upravili jsme ceny v obchodech, aby hra byla vyváženější."}], "tym": [{"jmeno": "Peto", "role": "Majitel", "popis": "Vede server a rozhoduje o jeho směru.", "foto": ""}, {"jmeno": "Johnyxxxxx", "role": "Vedení", "popis": "Stará se o pravidla, frakce a tým.", "foto": ""}, {"jmeno": "Honz1k", "role": "Admin", "popis": "Řeší tickety a dohlíží na férovou hru.", "foto": ""}], "galerie": []};
+const DEFAULT={"nastaveni": {"nazev": "CzechRepublic", "nazevZvyrazneni": "RP", "barva": "#e3141f", "motiv": "auto", "cfx": "4gaaelv", "discord": "https://discord.gg/6UbQJVXxrP", "logo": "", "paticka": "Komunitní server, není spojen s Rockstar Games ani Cfx.re."}, "uvod": {"stitek": "Český FiveM roleplay · zdarma", "nadpis": "Život v Česku. Tvůj příběh.", "text": "CzechRepublicRP je český FiveM roleplay server zdarma. Staň se policistou, záchranářem, mechanikem nebo podnikatelem a piš vlastní příběh s komunitou, která hraje férově.", "tlacitko1": "Jak se připojit", "tlacitko2": "Discord komunita", "tagy": "Zdarma, Česky, Serious RP, Whitelist přes Discord", "odznak1": "Serious RP", "odznak1text": "Realistické frakce", "odznak2": "0 Kč", "odznak2text": "Navždy zdarma", "obrazek": "", "pas": "Policie ČR, Záchranná služba, Hasiči, Autoservis, Podnikání, Organizace, Serious RP, Zdarma, Česká komunita", "zobrazitPas": true, "zobrazitStaty": true}, "sekce": {"novinky": {"zobrazit": true, "menu": "Novinky", "nadpis": "Novinky", "text": "Updaty serveru, eventy a nábory na jednom místě."}, "pripojeni": {"zobrazit": true, "menu": "Připojení", "nadpis": "Připoj se za pár minut", "text": "Potřebuješ jen legální GTA V a klienta FiveM. Všechno ostatní je zdarma."}, "frakce": {"zobrazit": true, "menu": "Frakce", "nadpis": "Vyber si, kým budeš", "text": "Státní složky i civilní život. Každá frakce má vlastní vedení, výcvik a náborový proces na Discordu."}, "galerie": {"zobrazit": false, "menu": "Galerie", "nadpis": "Galerie", "text": "Momenty z našeho města."}, "pravidla": {"zobrazit": true, "menu": "Pravidla", "nadpis": "Základní pravidla", "text": "Zkrácený přehled. Úplná pravidla najdeš na Discordu a jejich znalost je podmínkou whitelistu."}, "tym": {"zobrazit": true, "menu": "Tým", "nadpis": "Náš tým", "text": "Lidé, kteří server staví a starají se o férovou hru. S čímkoli se na ně obrať přes ticket na Discordu."}, "faq": {"zobrazit": true, "menu": "FAQ", "nadpis": "Časté dotazy", "text": ""}, "vyzva": {"zobrazit": true, "nadpis": "Město na tebe čeká", "text": "Přidej se na Discord, získej whitelist a začni hrát ještě dnes. Vstup je a vždy bude zdarma.", "tlacitko": "Vstoupit na Discord"}}, "kroky": [{"nadpis": "Nainstaluj FiveM", "text": "Stáhni klienta z fivem.net a propoj ho se svým účtem Rockstar."}, {"nadpis": "Přidej se na Discord", "text": "Přečti si pravidla, ověř se a požádej o whitelist v kanálu pro nové hráče."}, {"nadpis": "Vytvoř postavu", "text": "Připoj se na server, vymysli si jméno, příběh a vyraz do ulic."}], "frakce": [{"ikona": "police", "nadpis": "Policie ČR", "text": "Hlídky, vyšetřování, zásahová jednotka i dopravní policie. Výcvik a hodnosti podle reálné struktury."}, {"ikona": "ems", "nadpis": "Záchranná služba", "text": "Výjezdy k nehodám, ošetřování a nemocnice. Zachraňuj životy na silnici i v ulicích."}, {"ikona": "fire", "nadpis": "Hasiči", "text": "Požáry, technické zásahy a vyprošťování. Spolupráce s policií a záchrankou."}, {"ikona": "mech", "nadpis": "Autoservis", "text": "Opravy, tuning a odtahovka. Bez dobrého mechanika se město zastaví."}, {"ikona": "biz", "nadpis": "Podnikání", "text": "Vlastní bar, autobazar nebo realitka. Najímej zaměstnance a buduj firmu."}, {"ikona": "gang", "nadpis": "Organizace", "text": "Kriminální podsvětí s promyšleným RP. Vstup jen přes schválenou žádost."}], "pravidla": [{"nadpis": "Respektuj ostatní", "text": "Žádné urážky, rasismus ani toxické chování mimo RP."}, {"nadpis": "Žádný RDM a VDM", "text": "Nezabíjej ani nepřejížděj hráče bez RP důvodu."}, {"nadpis": "Žádný metagaming", "text": "Nepoužívej informace z Discordu nebo streamu ve hře."}, {"nadpis": "Hraj realisticky", "text": "Ceň si života postavy (Fear RP) a nedělej nemožné kousky."}, {"nadpis": "Žádné cheaty a bugy", "text": "Zneužití chyb nebo modmenu znamená trvalý ban."}, {"nadpis": "Spory řeš přes ticket", "text": "Ve hře zůstaň v roli, stížnost podej na Discordu."}], "faq": [{"otazka": "Je hraní opravdu zdarma?", "odpoved": "Ano. Server je zdarma a nic nemusíš kupovat. Potřebuješ jen vlastní legální kopii GTA V."}, {"otazka": "Jak získám whitelist?", "odpoved": "Připoj se na Discord, přečti si pravidla a vyplň žádost. Tým ji projde a pozve tě na krátký pohovor."}, {"otazka": "Musím mít mikrofon?", "odpoved": "Ano, hlasová komunikace je základ roleplaye. Mikrofon by měl být čistý a bez ruchů."}, {"otazka": "Od kolika let můžu hrát?", "odpoved": "Věkovou hranici a další podmínky najdeš v úplných pravidlech na Discordu."}, {"otazka": "Jak se přidám k policii nebo záchrance?", "odpoved": "Nábory vypisují vedení frakcí na Discordu. Sleduj kanál s oznámeními a podej přihlášku."}], "novinky": [{"datum": "2026-12-20", "typ": "event", "nadpis": "Vánoční event na náměstí", "text": "Vánoční trhy, soutěže a dárky pro všechny hráče. Sleduj Discord, kde zveřejníme přesný čas."}, {"datum": "2026-12-16", "typ": "update", "nadpis": "Spouštíme nový web", "text": "CzechRepublicRP má nový web. Najdeš tu návod na připojení, pravidla, frakce a od teď i všechny novinky ze serveru."}, {"datum": "2026-12-10", "typ": "nabor", "nadpis": "Nábor do Policie ČR", "text": "Policie hledá nové strážníky. Přihlášku podáš v kanálu náborů na Discordu, výcvik proběhne o víkendu."}, {"datum": "2026-12-01", "typ": "update", "nadpis": "Nová auta a úpravy ekonomiky", "text": "Přibyla nová vozidla v autosalonu a upravili jsme ceny v obchodech, aby hra byla vyváženější."}], "tym": [{"jmeno": "Peto", "role": "Majitel", "popis": "Vede server a rozhoduje o jeho směru.", "foto": ""}, {"jmeno": "Johnyxxxxx", "role": "Vedení", "popis": "Stará se o pravidla, frakce a tým.", "foto": ""}, {"jmeno": "Honz1k", "role": "Admin", "popis": "Řeší tickety a dohlíží na férovou hru.", "foto": ""}], "galerie": []};
 const LOGO='<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="11" style="fill:var(--a)"/><path d="M8 9 L17 17 L8 25Z" fill="#fff"/><path d="M19 12h7M19 17h7M19 22h7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const $=id=>document.getElementById(id);
 const root=document.documentElement;
@@ -399,7 +457,7 @@ function render(d){
  const dc=url(n.discord);document.querySelectorAll('.dc').forEach(a=>{if(dc)a.href=dc;a.hidden=!dc});
  const cfx=String(n.cfx||'').trim();$('cmd').textContent='connect cfx.re/join/'+cfx;$('fivem').href='https://cfx.re/join/'+encodeURIComponent(cfx);$('connbox').hidden=!cfx;
  $('ft').textContent='© '+new Date().getFullYear()+' '+full+(n.paticka?' · '+n.paticka:'');
- $('stxt').textContent=u.stitek||'';$('hT').textContent=u.nadpis||'';$('hP').textContent=u.text||'';$('hB1').textContent=u.tlacitko1||'';$('hB2').textContent=u.tlacitko2||'';$('hB1').hidden=!u.tlacitko1;if(!u.tlacitko2)$('hB2').hidden=true;
+ $('stxt').textContent=u.stitek||'';$('hT').innerHTML=String(u.nadpis||'').split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w" style="--i:${i}"><span>${esc(w)}</span></span>`).join(' ');$('spn').textContent=full;$('hP').textContent=u.text||'';$('hB1').textContent=u.tlacitko1||'';$('hB2').textContent=u.tlacitko2||'';$('hB1').hidden=!u.tlacitko1;if(!u.tlacitko2)$('hB2').hidden=true;
  $('hTags').innerHTML=list(u.tagy).map(t=>`<span>${esc(t)}</span>`).join('');
  $('bd1').textContent=u.odznak1||'';$('bd1s').textContent=u.odznak1text||'';$('bd2').textContent=u.odznak2||'';$('bd2s').textContent=u.odznak2text||'';
  document.querySelector('.b-a').hidden=!u.odznak1;document.querySelector('.b-b').hidden=!u.odznak2;
@@ -415,9 +473,19 @@ function render(d){
  $('rl').innerHTML=(d.pravidla||[]).map(r=>`<li class="glass tilt rv in"><div><strong>${esc(r.nadpis)}</strong><span>${esc(r.text)}</span></div></li>`).join('');
  $('tm').innerHTML=(d.tym||[]).map(t=>{const f=url(t.foto);return `<div class="mem glass tilt rv in"><div class="av">${f?`<img src="${esc(f)}" alt="">`:esc((String(t.jmeno||'?').trim()[0]||'?').toUpperCase())}</div><span class="role">${esc(t.role)}</span><h3>${esc(t.jmeno)}</h3><p>${esc(t.popis)}</p></div>`}).join('');
  $('fq').innerHTML=(d.faq||[]).map(f=>`<details><summary>${esc(f.otazka)}</summary><p>${esc(f.odpoved)}</p></details>`).join('');
- document.body.classList.remove('ld');knob();secs=[...document.querySelectorAll('section[id]:not([hidden])')];onScroll();reveal();status();
+ stats();
+ document.body.classList.remove('ld');
+ const sp=$('splash');if(sp&&!sp.classList.contains('out')){setTimeout(()=>{sp.classList.add('out');document.body.classList.add('ready');setTimeout(()=>sp.remove(),1300)},reduce?0:650)}else document.body.classList.add('ready');knob();secs=[...document.querySelectorAll('section[id]:not([hidden])')];onScroll();reveal();status();
 }
 $('nwmore').addEventListener('click',()=>{allNews=true;news()});
+let live=null;
+function stats(){const d=DATA;if(!d)return;const on=d.uvod?.zobrazitStaty!==false;$('staty').hidden=!on;if(!on)return;
+ const t=[];if(live){t.push([live.c,'Hráčů online',1]);if(live.m)t.push([live.m,'Slotů na serveru'])}
+ t.push([(d.frakce||[]).length,'Frakcí a prací']);t.push([(d.tym||[]).length,'Členů týmu']);if(!live)t.push([0,'Kč za hraní']);if(t.length<4)t.push([(d.pravidla||[]).length,'Základních pravidel']);
+ $('sts').innerHTML=t.slice(0,4).map(([n,l,lv])=>`<div class="stat glass tilt rv"><b data-n="${Number(n)||0}">0</b><span${lv?' class="live"':''}>${esc(l)}</span></div>`).join('');reveal();
+ const cio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cio.unobserve(e.target);count(e.target)}},{threshold:.4});document.querySelectorAll('#sts b').forEach(b=>cio.observe(b))}
+function count(b){const n=+b.dataset.n;if(reduce||!n){b.textContent=n;return}const t0=performance.now(),D=1400;(function f(t){const k=Math.min(1,(t-t0)/D);b.textContent=Math.round(n*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(f)})(t0)}
+{const e=$('emb');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.innerHTML=Array.from({length:innerWidth<600?10:18},()=>`<i style="left:${Math.random()*100}%;--s:${(2+Math.random()*3).toFixed(1)}px;--t:${(9+Math.random()*10).toFixed(1)}s;--dl:${(-Math.random()*18).toFixed(1)}s;--x:${(Math.random()*120-60).toFixed(0)}px"></i>`).join('')}
 $('gl').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=JSON.parse($('gl').dataset.n)[+b.dataset.g];$('lbi').src=url(g.src);$('lbi').alt=g.popis||'';$('lbp').textContent=g.popis||'';$('lb').hidden=false;$('lbx').focus()});
 const closeLb=()=>{$('lb').hidden=true};$('lbx').addEventListener('click',closeLb);$('lb').addEventListener('click',e=>{if(e.target===$('lb'))closeLb()});addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
 
@@ -430,12 +498,16 @@ function reveal(){const els=document.querySelectorAll('.rv:not(.in)');if(!('Inte
  io=io||new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
  els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(sib.indexOf(el)%6)*90+'ms';el.addEventListener('transitionend',()=>{el.style.transitionDelay='0ms'},{once:true});io.observe(el)})}
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.tilt');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--x',(e.clientX-r.left)+'px');t.style.setProperty('--y',(e.clientY-r.top)+'px')});
+let tl=null;
+if(!reduce){document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.card.tilt,.mem.tilt,.step.tilt,.stat.tilt');if(tl&&tl!==t){tl.style.transform='';tl=null}if(!t||!t.classList.contains('in'))return;tl=t;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(800px) rotateX(${(-y*10).toFixed(2)}deg) rotateY(${(x*12).toFixed(2)}deg) translateY(-6px)`});document.addEventListener('pointerleave',()=>{if(tl){tl.style.transform='';tl=null}})}
 const cur=$('cur');let cx=innerWidth/2,cy=innerHeight/3,tx=cx,ty=cy;
 addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
-function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)}
+const bgEl=document.querySelector('.bg'),scn=$('scene');
+function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;cur.style.transform=`translate(${cx}px,${cy}px)`;const y=scrollY;bgEl.style.transform=`translateY(${(-y*.12).toFixed(1)}px)`;if(y<innerHeight*1.2)scn.style.translate=`0 ${(y*.08).toFixed(1)}px`;requestAnimationFrame(loop)}
 if(!reduce)loop();
 const prog=$('prog'),topb=$('top');let secs=[];
-function onScroll(){const h=root.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;topb.classList.toggle('show',scrollY>700);let c='';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)c=s.id;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c))}
+const navEl=document.querySelector('nav');
+function onScroll(){const h=root.scrollHeight-innerHeight,k=h>0?scrollY/h:0;prog.style.transform=`scaleX(${k})`;topb.style.setProperty('--p',(100-k*100).toFixed(1));navEl.classList.toggle('sc',scrollY>40);topb.classList.toggle('show',scrollY>700);let c='';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)c=s.id;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c))}
 addEventListener('scroll',onScroll,{passive:true});
 topb.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
 const tb=$('tb');
@@ -453,7 +525,7 @@ async function status(){
   const res=await fetch('https://servers-frontend.fivem.net/api/servers/single/'+encodeURIComponent(cfx),{signal:ctl.signal});if(!res.ok)throw 0;
   const j=await res.json();const d=j.Data||j.data;if(!d)throw 0;
   const c=Number(d.clients??(d.players||[]).length)||0,m=Number(d.sv_maxclients??d.svMaxclients)||0;
-  $('stat').classList.add('on');$('stxt').textContent=`Server online · ${c}${m?' / '+m:''} hráčů`}catch(e){}
+  $('stat').classList.add('on');$('stxt').textContent=`Server online · ${c}${m?' / '+m:''} hráčů`;const first=!live;live={c,m};if(first)stats();else{const b=document.querySelector('#sts b');if(b){b.dataset.n=c;b.textContent=c}}}catch(e){}
 }
 setInterval(()=>{stT=0;status()},60000);
 
