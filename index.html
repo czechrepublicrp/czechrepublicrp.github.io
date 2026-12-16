@@ -25,8 +25,8 @@ a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 :focus-visible{outline:3px solid var(--a4);outline-offset:3px}
 section{padding:80px 0;position:relative}html{scroll-padding-top:96px;scroll-behavior:smooth}[hidden]{display:none!important}
 .lead{margin:0;color:var(--mute);max-width:62ch}
-.rv{opacity:0;transform:translateY(30px) scale(.98);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}.rv.in{opacity:1;transform:none;filter:none}
-.tilt{position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,opacity .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+.rv{opacity:0;transform:perspective(900px) translateY(60px) rotateX(-16deg) scale(.95);transform-origin:50% 100%;filter:blur(8px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}.rv.in{opacity:1;transform:none;filter:none}
+.tilt{position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,opacity .8s cubic-bezier(.2,.7,.2,1),filter .8s,scale .2s}
 .tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),#ffffff40,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
 .tilt:hover::before{opacity:1}.tilt.in:hover{transform:translateY(-6px)}
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -51,13 +51,17 @@ section{padding:80px 0;position:relative}html{scroll-padding-top:96px;scroll-beh
 .bg i:nth-child(4){width:28vmax;height:28vmax;background:var(--a4);left:55vw;top:-10vmax;animation-duration:30s;opacity:.35}
 .bg{will-change:transform}
 .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,transparent,var(--bg) 85%);opacity:.55}
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%}33%{border-radius:63% 37% 38% 62%/57% 61% 39% 43%}66%{border-radius:36% 64% 52% 48%/38% 52% 48% 62%}}
+.bg i{animation-name:drift,morph!important;animation-duration:22s,14s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate,normal}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,6vh) scale(1.15)}100%{transform:translate(-6vw,10vh) scale(.95)}}
 body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .cur{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a1) 33%,transparent),transparent 65%);pointer-events:none;z-index:-1;filter:blur(10px)}
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--a4),var(--a),var(--a1));z-index:50;box-shadow:0 0 12px var(--a)}
 .rip{position:absolute;border-radius:50%;background:#ffffff80;transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
 @keyframes rip{to{transform:scale(4);opacity:0}}
-@media (hover:none){.cur{display:none}}
+@media (hover:none){.cur{opacity:.8}}
+.tilt.press{scale:.97}
+@media (hover:none){.tilt:not(li)::after{opacity:.55}}
 </style>
 <style>
 .splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);transition:clip-path 1s cubic-bezier(.7,0,.2,1),opacity .4s .8s;clip-path:circle(150% at 50% 50%)}
@@ -290,6 +294,15 @@ nav{transition:top .4s}
 .card .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin-bottom:16px;background:var(--grad);box-shadow:0 10px 24px -8px var(--a),inset 0 1px 0 #ffffff70}
 .card .ic svg{width:28px;height:28px}
 .card p{margin:0;color:var(--mute)}
+@media(max-width:600px){
+ .grid,.team,.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding:6px 16px 22px;scrollbar-width:none}
+ .grid::-webkit-scrollbar,.team::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}
+ .grid>*,.team>*,.steps>*{flex:0 0 82%;scroll-snap-align:center}
+ .swipe{display:flex!important}
+}
+.swipe{display:none;justify-content:center;gap:6px;margin-top:-6px}
+.swipe i{width:7px;height:7px;border-radius:4px;background:var(--mute);opacity:.35;transition:width .3s,background .3s,opacity .3s}
+.swipe i.on{width:22px;background:var(--hot);opacity:1}
 .card .glow{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--b1);filter:blur(40px);opacity:.35;transition:opacity .4s}
 .card:hover .glow{opacity:.7}
 </style>
@@ -389,6 +402,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </section>
 </main>
 <button class="top glass" id="top" aria-label="Zpět nahoru"><svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" pathLength="100"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<style>
+.dock{display:none}
+@media(max-width:700px){
+ .dock{display:flex;position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:40;padding:6px;border-radius:999px;gap:2px;transition:transform .6s cubic-bezier(.5,1.5,.4,1)}
+ .dock.show{transform:translate(-50%,0)}
+ .dock a{position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:1px;width:58px;height:52px;border-radius:999px;text-decoration:none;font-size:10.5px;font-weight:700;color:var(--mute);transition:color .3s}
+ .dock a svg{width:21px;height:21px}
+ .dock a.on{color:#fff}
+ .dock .blob{position:absolute;top:6px;left:0;width:58px;height:52px;border-radius:999px;background:var(--grad);box-shadow:0 6px 18px -6px var(--a);transition:transform .5s cubic-bezier(.5,1.6,.4,1),opacity .3s;opacity:0}
+ .top{display:none!important}
+ footer{padding-bottom:110px}
+}
+</style>
+<div class="dock glass" id="dock" role="navigation" aria-label="Rychlá navigace"></div>
 <footer>
   <div class="wrap">
     <span id="ft"></span>
@@ -405,7 +432,7 @@ const root=document.documentElement;
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=u=>{u=String(u||'').trim();return /^(https?:\/\/|img\/|\.\/|\/)/i.test(u)&&!/^javascript:/i.test(u)?u:''};
 const list=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover: hover) and (pointer: fine)').matches;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover: hover) and (pointer: fine)').matches,reduce=RM||!FINE;
 
 /* ---------- motiv ---------- */
 const L=$('t-light'),D=$('t-dark'),K=$('knob');
@@ -466,6 +493,7 @@ function render(d){
  ['novinky','pripojeni','frakce','galerie','pravidla','tym','faq'].forEach(k=>sec(k,S[k]));sec('vyzva',S.vyzva);$('jB').textContent=S.vyzva?.tlacitko||'';
  $('links').innerHTML=['novinky','pripojeni','frakce','galerie','pravidla','tym','faq'].filter(k=>S[k]&&S[k].zobrazit!==false&&S[k].menu).map(k=>`<a href="#${k}">${esc(S[k].menu)}</a>`).join('');
  news();
+ dock();
  $('st').innerHTML=(d.kroky||[]).map((k,i)=>`<div class="step glass tilt rv in"><span class="num">${i+1}</span><h3>${esc(k.nadpis)}</h3><p>${esc(k.text)}</p></div>`).join('');
  $('fr').innerHTML=(d.frakce||[]).map(f=>`<div class="card glass tilt rv in"><span class="glow"></span><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true">${IC[f.ikona]||IC.star}</svg></div><h3>${esc(f.nadpis)}</h3><p>${esc(f.text)}</p></div>`).join('');
  const g=(d.galerie||[]).filter(x=>url(x.src));$('gl').innerHTML=g.map((x,i)=>`<button class="glass tilt rv in" data-g="${i}"><img src="${esc(url(x.src))}" alt="${esc(x.popis)}" loading="lazy">${x.popis?`<span>${esc(x.popis)}</span>`:''}</button>`).join('');$('gl').dataset.n=JSON.stringify(g);
@@ -473,11 +501,16 @@ function render(d){
  $('rl').innerHTML=(d.pravidla||[]).map(r=>`<li class="glass tilt rv in"><div><strong>${esc(r.nadpis)}</strong><span>${esc(r.text)}</span></div></li>`).join('');
  $('tm').innerHTML=(d.tym||[]).map(t=>{const f=url(t.foto);return `<div class="mem glass tilt rv in"><div class="av">${f?`<img src="${esc(f)}" alt="">`:esc((String(t.jmeno||'?').trim()[0]||'?').toUpperCase())}</div><span class="role">${esc(t.role)}</span><h3>${esc(t.jmeno)}</h3><p>${esc(t.popis)}</p></div>`}).join('');
  $('fq').innerHTML=(d.faq||[]).map(f=>`<details><summary>${esc(f.otazka)}</summary><p>${esc(f.odpoved)}</p></details>`).join('');
- stats();
+ stats();swipeDots();
  document.body.classList.remove('ld');
- const sp=$('splash');if(sp&&!sp.classList.contains('out')){setTimeout(()=>{sp.classList.add('out');document.body.classList.add('ready');setTimeout(()=>sp.remove(),1300)},reduce?0:650)}else document.body.classList.add('ready');knob();secs=[...document.querySelectorAll('section[id]:not([hidden])')];onScroll();reveal();status();
+ const sp=$('splash');if(sp&&!sp.classList.contains('out')){setTimeout(()=>{sp.classList.add('out');document.body.classList.add('ready');setTimeout(()=>sp.remove(),1300)},RM?0:650)}else document.body.classList.add('ready');knob();tiltEls=[...document.querySelectorAll('.card.tilt,.mem.tilt,.post.tilt,.stat.tilt,.step.tilt')];secs=[...document.querySelectorAll('section[id]:not([hidden])')];onScroll();reveal();status();
 }
 $('nwmore').addEventListener('click',()=>{allNews=true;news()});
+const DI={novinky:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2Zm13 4h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',pripojeni:'<path d="M8 5v14l11-7Z" fill="currentColor"/>',frakce:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z" fill="none" stroke="currentColor" stroke-width="2"/>',galerie:'<rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 16l5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="2"/>',pravidla:'<path d="M6 3h9l4 4v14H6Z M9 11h7M9 15h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',tym:'<circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .8 3 3 3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',faq:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',top:'<path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'};
+const DN={novinky:'Novinky',pripojeni:'Hrát',frakce:'Frakce',galerie:'Galerie',pravidla:'Pravidla',tym:'Tým',faq:'FAQ'};
+function dock(){const S=DATA.sekce||{};const ks=['novinky','pripojeni','frakce','tym','faq','pravidla','galerie'].filter(k=>S[k]&&S[k].zobrazit!==false&&!$(k).hidden).slice(0,4);
+ $('dock').innerHTML='<span class="blob" id="dblob"></span>'+[['top','Nahoru'],...ks.map(k=>[k,DN[k]])].map(([k,l])=>`<a href="#${k}" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${DI[k]}</svg>${esc(l)}</a>`).join('')}
+function swipeDots(){document.querySelectorAll('.grid,.team,.steps').forEach(g=>{let d=g.nextElementSibling;if(!d||!d.classList.contains('swipe')){d=document.createElement('div');d.className='swipe';d.setAttribute('aria-hidden','true');g.after(d);g.addEventListener('scroll',()=>{const n=g.children.length;const i=Math.round(g.scrollLeft/((g.scrollWidth-g.clientWidth)||1)*(n-1));[...d.children].forEach((x,j)=>x.classList.toggle('on',j===i))},{passive:true})}d.innerHTML=[...g.children].map((_,j)=>`<i${j?'':' class="on"'}></i>`).join('');d.hidden=g.children.length<2})}
 let live=null;
 function stats(){const d=DATA;if(!d)return;const on=d.uvod?.zobrazitStaty!==false;$('staty').hidden=!on;if(!on)return;
  const t=[];if(live){t.push([live.c,'Hráčů online',1]);if(live.m)t.push([live.m,'Slotů na serveru'])}
@@ -503,20 +536,31 @@ if(!reduce){document.addEventListener('pointermove',e=>{const t=e.target.closest
 const cur=$('cur');let cx=innerWidth/2,cy=innerHeight/3,tx=cx,ty=cy;
 addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
 const bgEl=document.querySelector('.bg'),scn=$('scene');
-function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;cur.style.transform=`translate(${cx}px,${cy}px)`;const y=scrollY;bgEl.style.transform=`translateY(${(-y*.12).toFixed(1)}px)`;if(y<innerHeight*1.2)scn.style.translate=`0 ${(y*.08).toFixed(1)}px`;requestAnimationFrame(loop)}
-if(!reduce)loop();
+let gx=0,gy=0,sgx=0,sgy=0,tiltEls=[];
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;gx=Math.max(-1,Math.min(1,e.gamma/30));gy=Math.max(-1,Math.min(1,(e.beta-45)/30))});
+function loop(t){
+ if(FINE){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08}else{cx=innerWidth*(.5+.35*Math.sin(t/4200));cy=innerHeight*(.45+.3*Math.cos(t/5300))}
+ cur.style.transform=`translate(${cx}px,${cy}px)`;
+ sgx+=(gx-sgx)*.08;sgy+=(gy-sgy)*.08;
+ const y=scrollY;bgEl.style.transform=`translate(${(sgx*-30).toFixed(1)}px,${(-y*.12+sgy*-20).toFixed(1)}px)`;
+ if(y<innerHeight*1.2){scn.style.translate=`0 ${(y*.08).toFixed(1)}px`;if(!FINE)tb.style.transform=`rotateY(${(sgx*16+Math.sin(t/2600)*4).toFixed(2)}deg) rotateX(${(-sgy*12+Math.cos(t/3100)*3).toFixed(2)}deg)`}
+ if(!FINE){const H=innerHeight;for(const c of tiltEls){if(!c.classList.contains('in'))continue;const r=c.getBoundingClientRect();if(r.bottom<0||r.top>H)continue;const k=(r.top+r.height/2)/H-.5;c.style.transform=`perspective(900px) rotateX(${(k*-14).toFixed(2)}deg)`}}
+ requestAnimationFrame(loop)}
+
 const prog=$('prog'),topb=$('top');let secs=[];
 const navEl=document.querySelector('nav');
-function onScroll(){const h=root.scrollHeight-innerHeight,k=h>0?scrollY/h:0;prog.style.transform=`scaleX(${k})`;topb.style.setProperty('--p',(100-k*100).toFixed(1));navEl.classList.toggle('sc',scrollY>40);topb.classList.toggle('show',scrollY>700);let c='';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)c=s.id;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c))}
+function onScroll(){const h=root.scrollHeight-innerHeight,k=h>0?scrollY/h:0;prog.style.transform=`scaleX(${k})`;topb.style.setProperty('--p',(100-k*100).toFixed(1));navEl.classList.toggle('sc',scrollY>40);const dk=$('dock');dk.classList.toggle('show',scrollY>innerHeight*.5);topb.classList.toggle('show',scrollY>700);let c='';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)c=s.id;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));const da=[...dk.querySelectorAll('a')],on=da.find(a=>a.dataset.k===c)||(c===''||!da.some(a=>a.dataset.k===c)?null:null);da.forEach(a=>a.classList.toggle('on',a===on));const bl=$('dblob');if(bl){bl.style.opacity=on?1:0;if(on)bl.style.transform=`translateX(${on.offsetLeft}px)`}}
 addEventListener('scroll',onScroll,{passive:true});
-topb.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+topb.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
 const tb=$('tb');
 if(!reduce){tb.parentElement.addEventListener('pointermove',e=>{const r=tb.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tb.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`});tb.parentElement.addEventListener('pointerleave',()=>{tb.style.transform=''})}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),700)});
 if(!reduce){document.addEventListener('pointermove',e=>{const b=e.target.closest('.btn.red');document.querySelectorAll('.btn.red.mg').forEach(x=>{if(x!==b){x.style.transform='';x.classList.remove('mg')}});if(!b)return;const r=b.getBoundingClientRect();b.classList.add('mg');b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`})}
+document.addEventListener('pointerdown',e=>{const t=e.target.closest('.tilt');if(t){t.classList.add('press');const up=()=>{t.classList.remove('press');removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)}});
 const btn=$('copy');
 btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);btn.textContent='Zkopírováno ✓'}catch(e){btn.textContent='Označ a zkopíruj ručně'}setTimeout(()=>btn.textContent='Kopírovat',2000)});
 
+if(!RM)requestAnimationFrame(loop);
 /* ---------- stav serveru ---------- */
 let stT=0;
 async function status(){
