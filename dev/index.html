@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#b30b15">
+<title>DEV · Úkoly</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--a:#e3141f;--a1:#ff3b47;--a3:#b30b15;--a4:#ff8a91;--bg:light-dark(color-mix(in srgb,var(--a) 7%,#fff),color-mix(in srgb,var(--a) 5%,#060102));--ink:light-dark(#22070a,#fff4f4);--mute:light-dark(#6b4a4d,#d4b6b9);--glass:light-dark(#ffffff8c,#ffffff10);--glass2:light-dark(#ffffffcc,#ffffff1a);--edge:light-dark(#ffffffe6,#ffffff26);--shade:light-dark(#9a0f1a22,#00000070);--hot:light-dark(var(--a3),var(--a1));--grad:linear-gradient(135deg,var(--a1),var(--a3));--p1:#8a94a6;--p2:#2f8cff;--p3:#f59e0b;--p4:#ef2b3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--hot)}
+.glass{background:linear-gradient(140deg,#ffffff30,#ffffff00 40%),var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 #ffffff40,0 18px 44px -20px var(--shade);border-radius:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border-radius:999px;font:700 15px Manrope,sans-serif;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.red{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 24px -8px var(--a)}
+.btn.ghost{background:none}.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+label,.lab{display:block;font-size:12.5px;font-weight:800;color:var(--mute);margin-bottom:5px}
+input,select,textarea{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:var(--glass2);border:1px solid var(--edge);border-radius:14px;padding:10px 13px;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+[hidden]{display:none!important}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:dr 26s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:50vmax;height:50vmax;background:var(--a1);left:-20vmax;top:-22vmax}
+.bg i:nth-child(2){width:40vmax;height:40vmax;background:var(--a3);right:-16vmax;bottom:-16vmax;opacity:.35;animation-duration:32s}
+@keyframes dr{to{transform:translate(6vw,8vh) scale(1.1)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+
+<style>
+.wrap{max-width:1480px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-right)) 110px max(14px,env(safe-area-inset-left))}
+.top{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 8px 8px 14px;border-radius:999px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto;font:700 15px Unbounded,sans-serif}
+.brand i{font-style:normal;font-size:11px;padding:3px 8px;border-radius:999px;background:var(--grad);color:#fff;letter-spacing:.04em}
+.sync{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--mute)}
+.sync::before{content:"";width:9px;height:9px;border-radius:50%;background:#2fdc7a;box-shadow:0 0 8px #2fdc7a}
+.sync.busy::before{background:#f5b301;box-shadow:0 0 8px #f5b301;animation:pl 1s infinite}.sync.err::before{background:var(--p4);box-shadow:0 0 8px var(--p4)}
+@keyframes pl{50%{opacity:.3}}
+.me{width:38px;height:38px;border-radius:50%;overflow:hidden;border:2px solid var(--edge);flex:none}
+.me img{width:100%;height:100%;object-fit:cover}
+.ro{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge)}
+@media(max-width:640px){.top{border-radius:22px}.sync span{display:none}.top .hide-s{display:none}}
+</style>
+<header class="top glass">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" style="fill:var(--a)"/><path d="M8 9 L17 17 L8 25Z" fill="#fff"/><path d="M19 12h7M19 17h7M19 22h7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Úkoly <i>DEV</i></div>
+  <span class="sync" id="sync" hidden><span id="synct">Uloženo</span></span>
+  <span class="ro" id="ro" hidden>Jen čtení</span>
+  <button class="btn sm ghost hide-s" id="themeb">Světlý / tmavý</button>
+  <button class="btn sm ghost" id="out" hidden>Odhlásit</button>
+  <span class="me" id="me" hidden></span>
+</header>
+
+<style>
+.login{padding:clamp(22px,5vw,40px);display:grid;gap:18px;max-width:600px;margin:6vh auto 0;animation:up .6s both}
+.login p{margin:0;color:var(--mute)}
+details.help{font-size:15px;color:var(--mute)}
+details.help summary{cursor:pointer;font-weight:800;color:var(--ink);padding:6px 0}
+details.help ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.err{color:var(--hot);font-weight:800;min-height:1.5em;margin:0;white-space:pre-line}
+.chk{display:flex;gap:10px;align-items:center}.chk input{width:22px;height:22px;min-height:22px;accent-color:var(--a);flex:none}.chk label{margin:0;font-size:15px;color:var(--ink);font-weight:600}
+</style>
+<div class="wrap">
+<section class="login glass" id="login">
+  <div><h1 style="font-size:clamp(24px,4vw,32px);margin-bottom:8px">Vývojářská nástěnka</h1><p>Jen pro tým. Přihlas se GitHub tokenem s přístupem k soukromému repozitáři s úkoly.</p></div>
+  <form id="lf" style="display:grid;gap:14px">
+    <div><label for="tok">GitHub token</label><input id="tok" type="password" autocomplete="current-password" placeholder="github_pat_…" required></div>
+    <div class="chk"><input type="checkbox" id="rem" checked><label for="rem">Zapamatovat na tomto zařízení</label></div>
+    <button class="btn red" id="lbtn">Přihlásit</button>
+    <p class="err" id="lerr" role="alert"></p>
+  </form>
+  <details class="help">
+    <summary>Jak získám token?</summary>
+    <ol>
+      <li>Otevři <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+      <li><b>Resource owner:</b> organizace <b>czechrepublicrp</b>.</li>
+      <li><b>Repository access:</b> Only select repositories → <b>dev-data</b> (a klidně i <b>czechrepublicrp.github.io</b>, ať jeden token funguje i pro administraci webu).</li>
+      <li><b>Repository permissions → Contents:</b> <b>Read and write</b> pro úpravy, <b>Read-only</b> jen pro čtení.</li>
+      <li>Klikni <b>Generate token</b> a vlož ho sem. Nikomu ho neposílej.</li>
+    </ol>
+  </details>
+  <details class="help">
+    <summary>Pokročilé: repozitář s úkoly</summary>
+    <div style="margin-top:8px"><label for="repo">Repozitář (vlastník/název)</label><input id="repo" spellcheck="false" value="czechrepublicrp/dev-data"></div>
+  </details>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-bottom:14px}
+.st{padding:14px 18px;display:flex;align-items:center;gap:14px;animation:up .5s both}
+.st b{font:800 28px/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.st span{font-size:13px;font-weight:700;color:var(--mute);line-height:1.25}
+.ring{width:46px;height:46px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}.ring .bgc{stroke:var(--glass2)}.ring .fg{stroke:url(#rg);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px;border-radius:22px;margin-bottom:16px}
+.bar .q{flex:1 1 220px;position:relative}
+.bar .q input{padding-left:40px;border-radius:999px}
+.bar .q svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--mute)}
+.bar select{width:auto;flex:0 1 auto;border-radius:999px;padding-right:30px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:var(--glass2);font-weight:700;font-size:14px;cursor:pointer;user-select:none}
+.chip input{width:18px;height:18px;min-height:18px;accent-color:var(--a)}
+.ftog{display:none}
+@media(max-width:700px){
+ .stats{display:flex;overflow-x:auto;gap:10px;margin:0 -14px 12px;padding:2px 14px 6px;scrollbar-width:none}.stats::-webkit-scrollbar{display:none}
+ .st{flex:0 0 auto;padding:10px 16px;gap:10px;border-radius:18px}.st b{font-size:21px}.st span{font-size:12px}.ring{width:34px;height:34px}
+ .bar{gap:8px}.bar .q{flex:1 1 0}.ftog{display:inline-flex}.bar .btn.red{flex:0 0 auto;padding:0 16px}
+ .bar select,.bar .chip{display:none}.bar.fo select,.bar.fo .chip{display:flex;flex:1 1 40%}
+ .bar.fo .q{flex:1 1 100%}
+}
+</style>
+<main id="app" hidden>
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a3)"/></linearGradient></defs></svg>
+  <div class="stats" id="stats"></div>
+  <div class="bar glass" id="fbar">
+    <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fq" type="search" placeholder="Hledat úkol…" aria-label="Hledat úkol"></div>
+    <select id="fp" aria-label="Priorita"></select>
+    <select id="fc" aria-label="Kategorie"></select>
+    <select id="fw" aria-label="Přiřazeno"></select>
+    <label class="chip" style="margin:0;color:var(--ink)"><input type="checkbox" id="fm">Jen moje</label>
+    <button class="btn ftog" id="ftog" aria-expanded="false" aria-label="Filtry"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
+    <button class="btn red" id="add">+ Nový</button>
+  </div>
+
+<style>
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.col{padding:12px;border-radius:24px;min-height:200px;display:flex;flex-direction:column;gap:10px;transition:background .2s,box-shadow .2s}
+.col.over{background:color-mix(in srgb,var(--a) 14%,var(--glass));box-shadow:inset 0 0 0 2px var(--a1)}
+.ch{display:flex;align-items:center;gap:8px;padding:4px 6px 6px}
+.ch h2{font-size:14.5px;flex:1}
+.ch .n{font:800 12px Manrope,sans-serif;padding:3px 9px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge)}
+.ch .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ch .plus{width:32px;height:32px;border-radius:50%;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);cursor:pointer;font-size:18px;line-height:1;display:grid;place-items:center}
+.list{display:flex;flex-direction:column;gap:10px;min-height:40px}
+.empty{padding:18px 10px;text-align:center;color:var(--mute);font-size:13.5px;border:1.5px dashed var(--edge);border-radius:16px}
+.card{position:relative;padding:13px 14px 12px 16px;border-radius:18px;cursor:pointer;background:var(--glass2);border:1px solid var(--edge);box-shadow:0 8px 20px -14px var(--shade);transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s,opacity .2s;animation:up .45s cubic-bezier(.2,.7,.2,1) both;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--pc)}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -16px var(--shade)}
+.card.drag{opacity:.35;transform:scale(.97)}
+.card h3{font:800 15px/1.35 Manrope,sans-serif;margin:0 0 8px;overflow-wrap:anywhere}
+.card.done h3{text-decoration:line-through;text-decoration-color:var(--mute);color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tg{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);white-space:nowrap}
+.tg.pr{color:#fff;border-color:transparent;background:var(--pc)}
+.tg.late{background:var(--p4);color:#fff;border-color:transparent}
+.tg.soon{background:var(--p3);color:#fff;border-color:transparent}
+.foot{display:flex;align-items:center;gap:10px;margin-top:10px}
+.prog{flex:1;height:6px;border-radius:6px;background:var(--glass);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:6px;background:var(--grad)}
+.pn{font-size:11.5px;font-weight:800;color:var(--mute)}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 11.5px Manrope,sans-serif;color:#fff;flex:none;margin-left:auto;box-shadow:0 0 0 2px var(--bg)}
+.mv{display:none}
+@media(max-width:1100px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-14px;padding:0 14px 10px;scrollbar-width:none}
+ .board::-webkit-scrollbar{display:none}
+ .col{flex:0 0 88%;scroll-snap-align:center}
+ .tabs{display:flex!important}
+}
+.tabs{display:none;gap:4px;padding:5px;border-radius:999px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 0 auto;border:0;background:none;color:var(--ink);font:800 13.5px Manrope,sans-serif;min-height:40px;padding:0 12px;border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs button.on{background:var(--grad);color:#fff}
+.tabs b{font-size:11px;padding:1px 7px;border-radius:999px;background:#ffffff33}
+</style>
+  <div class="tabs glass" id="tabs" role="tablist"></div>
+  <div class="board" id="board"></div>
+</main>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:100;display:grid;align-items:end;justify-items:center}
+.sbg{position:absolute;inset:0;background:color-mix(in srgb,#000 45%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .35s}
+.sheet.open .sbg{opacity:1}
+.scard{position:relative;width:min(720px,100%);max-height:92vh;overflow:auto;padding:12px clamp(18px,4vw,32px) max(24px,env(safe-area-inset-bottom));border-radius:30px 30px 0 0;transform:translateY(105%);transition:transform .5s cubic-bezier(.3,1.2,.4,1);background:linear-gradient(160deg,#ffffff38,#ffffff00 45%),light-dark(#fffffff0,#1b0b0df0);overscroll-behavior:contain}
+.sheet.open .scard{transform:none}
+@media(min-width:760px){.sheet{align-items:center}.scard{border-radius:30px;transform:translateY(30px) scale(.95);opacity:0;transition:transform .45s cubic-bezier(.3,1.3,.4,1),opacity .25s;padding-top:26px}.sheet.open .scard{transform:none;opacity:1}.handle{display:none!important}}
+.handle{display:block;width:44px;height:5px;border-radius:5px;background:var(--mute);opacity:.35;margin:0 auto 14px}
+.sx{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);font-size:17px;cursor:pointer;z-index:2}
+.ttl{font:800 clamp(19px,3.5vw,24px) Unbounded,sans-serif;border:0;background:none;padding:6px 48px 6px 0;border-radius:0;border-bottom:2px solid var(--edge);margin-bottom:16px;min-height:0}
+.ttl:focus{border-color:var(--a1);outline:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:14px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge);margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.seg button{flex:1 0 auto;border:0;background:none;color:var(--ink);font:800 13.5px Manrope,sans-serif;min-height:38px;padding:0 12px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--grad);color:#fff}
+.cl{display:grid;gap:6px;margin:4px 0 8px}
+.ci{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--edge)}
+.ci input[type=checkbox]{width:20px;height:20px;min-height:20px;accent-color:var(--a);flex:none}
+.ci input[type=text]{border:0;background:none;padding:6px 0;min-height:36px}
+.ci.ok input[type=text]{text-decoration:line-through;color:var(--mute)}
+.ci button{width:34px;height:34px;border-radius:50%;border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px;flex:none}
+.cadd{display:flex;gap:8px}
+.meta2{font-size:12.5px;color:var(--mute);margin:14px 0 0}
+.sact{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.sact .del{color:var(--p4);margin-right:auto}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,160%);padding:12px 20px;border-radius:999px;font-weight:800;z-index:120;transition:transform .4s cubic-bezier(.5,1.5,.4,1);max-width:calc(100% - 24px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.toast button{margin-left:10px;border:0;background:none;color:var(--hot);font:800 14px Manrope,sans-serif;cursor:pointer}
+</style>
+<div class="sheet" id="sh" hidden><div class="sbg" id="sbg"></div><div class="scard glass" id="scard" role="dialog" aria-modal="true" aria-label="Úkol"><span class="handle" aria-hidden="true"></span><button class="sx" id="sx" aria-label="Zavřít">✕</button><div id="sc"></div></div></div>
+<div class="toast glass" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FILE='tasks.json';
+const COLS=[['napady','Nápady','#8a94a6'],['todo','K udělání','#2f8cff'],['doing','Rozpracováno','#f59e0b'],['done','Hotovo','#22c55e']];
+const PRIO=[['1','Nízká','var(--p1)'],['2','Střední','var(--p2)'],['3','Vysoká','var(--p3)'],['4','Kritická','var(--p4)']];
+const CATS=['Skripty','Mapy','Vozidla','Oblečení','Frakce','Ekonomika','Web','Discord','Bugy','Ostatní'];
+
+/* motiv */
+let th=null;try{th=localStorage.getItem('czrp-theme')}catch(e){}
+root.dataset.theme=th||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+$('themeb').addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('czrp-theme',t)}catch(e){}});
+
+/* stav */
+let token='',REPO='',sha=null,me='',canEdit=false,tasks=[],deleted=new Set(),changed=new Set(),saving=false,saveT=0,pollT=0,curTab='todo';
+try{REPO=localStorage.getItem('czrp-dev-repo')||''}catch(e){}
+if(REPO)$('repo').value=REPO;
+const store={get(){try{return localStorage.getItem('czrp-dev')||sessionStorage.getItem('czrp-dev')||''}catch(e){return ''}},set(t,r){try{this.clear();(r?localStorage:sessionStorage).setItem('czrp-dev',t)}catch(e){}},clear(){try{localStorage.removeItem('czrp-dev');sessionStorage.removeItem('czrp-dev')}catch(e){}}};
+const gh=(path,opt={})=>fetch('https://api.github.com'+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(opt.headers||{})}});
+const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64enc=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(o)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=d=>{const p=String(d||'').split('-').map(Number);if(p.length<3||!p[0])return '';return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('cs-CZ',{day:'numeric',month:'short'})};
+const daysTo=d=>{const p=String(d||'').split('-').map(Number);if(p.length<3||!p[0])return null;const t=new Date(p[0],p[1]-1,p[2]);const n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)};
+function toast(t,undo){const el=$('toast');el.innerHTML=esc(t)+(undo?'<button id="tu">Vrátit</button>':'');el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),undo?6000:3200);if(undo)$('tu').onclick=()=>{undo();el.classList.remove('show')}}
+function sync(state,txt){const s=$('sync');s.hidden=false;s.className='sync'+(state?' '+state:'');$('synct').textContent=txt}
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
+const avatar=w=>w?`<span class="av" title="${esc(w)}" style="background:hsl(${hue(w)} 65% 45%)">${esc(String(w).trim().slice(0,2).toUpperCase())}</span>`:'';
+
+/* přihlášení */
+async function login(t,rem){
+ token=t.trim();REPO=$('repo').value.trim()||'czechrepublicrp/dev-data';$('lerr').textContent='';$('lbtn').disabled=true;$('lbtn').textContent='Ověřuji…';
+ try{
+  const r=await gh('/repos/'+REPO);
+  if(r.status===401)throw 'Token je neplatný nebo vypršel.';
+  if(r.status===404)throw 'Repozitář '+REPO+' neexistuje nebo k němu token nemá přístup.\nZkontroluj, že je v tokenu vybraný repozitář dev-data.';
+  if(!r.ok)throw 'GitHub odpověděl chybou '+r.status+'.';
+  const j=await r.json();canEdit=!j.permissions||!!j.permissions.push;
+  try{const u=await gh('/user');if(u.ok){const uj=await u.json();me=uj.login||'';if(uj.avatar_url){$('me').innerHTML=`<img src="${esc(uj.avatar_url)}&s=80" alt="">`;$('me').title=me;$('me').hidden=false}}}catch(e){}
+  await load(true);
+  store.set(token,rem);try{localStorage.setItem('czrp-dev-repo',REPO)}catch(e){}
+  $('login').hidden=true;$('app').hidden=false;$('out').hidden=false;$('ro').hidden=canEdit;$('add').hidden=!canEdit;
+  fillFilters();render();sync('','Uloženo');requestAnimationFrame(()=>{const c=$('col-'+curTab);const b=$('board');if(c&&b.scrollWidth>b.clientWidth)b.scrollLeft=c.offsetLeft-14});
+  pollT=setInterval(poll,25000);
+ }catch(e){token='';$('lerr').textContent=typeof e==='string'?e:'Nepodařilo se spojit s GitHubem.'}
+ $('lbtn').disabled=false;$('lbtn').textContent='Přihlásit';
+}
+async function fetchRemote(){const r=await gh('/repos/'+REPO+'/contents/'+FILE+'?t='+Date.now());if(r.status===404)return{sha:null,tasks:[]};if(!r.ok)throw 'Nepodařilo se načíst úkoly ('+r.status+').';const j=await r.json();const d=JSON.parse(b64dec(j.content)||'{}');return{sha:j.sha,tasks:Array.isArray(d.tasks)?d.tasks:[]}}
+async function load(){const d=await fetchRemote();sha=d.sha;tasks=d.tasks}
+async function poll(){if(saving||changed.size||deleted.size||document.hidden||!$('sh').hidden)return;try{const d=await fetchRemote();if(d.sha!==sha){sha=d.sha;tasks=d.tasks;fillFilters();render()}}catch(e){}}
+
+/* ukládání s propojením cizích změn */
+function touch(t){t.updated=Date.now();t.upBy=me;changed.add(t.id);queue()}
+function queue(){if(!canEdit)return;clearTimeout(saveT);sync('busy','Ukládám…');saveT=setTimeout(save,900)}
+async function save(){
+ if(saving){queue();return}saving=true;
+ try{
+  for(let attempt=0;attempt<3;attempt++){
+   const body={message:'Úkoly: úprava ('+(me||'admin')+')',content:b64enc(JSON.stringify({tasks},null,1)+'\n')};if(sha)body.sha=sha;
+   const r=await gh('/repos/'+REPO+'/contents/'+FILE,{method:'PUT',body:JSON.stringify(body)});
+   if(r.ok){const j=await r.json();sha=j.content.sha;changed.clear();deleted.clear();sync('','Uloženo');saving=false;return}
+   if(r.status===409||r.status===422){const d=await fetchRemote();const loc=new Map(tasks.map(t=>[t.id,t]));const m=new Map(d.tasks.map(t=>[t.id,t]));
+    for(const id of changed){const l=loc.get(id),rm=m.get(id);if(l&&(!rm||(l.updated||0)>=(rm.updated||0)))m.set(id,l)}
+    for(const id of deleted)m.delete(id);tasks=[...m.values()];sha=d.sha;render();continue}
+   throw r.status;
+  }
+  throw 'conflict';
+ }catch(e){sync('err','Neuloženo');toast(e===403?'Nemáš právo upravovat úkoly.':'Uložení se nepovedlo. Zkusím to znovu.');saving=false;if(e!==403)setTimeout(queue,5000);return}
+}
+
+/* filtry */
+function fillFilters(){
+ const who=[...new Set(tasks.map(t=>t.who).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'cs'));
+ const keep=id=>$(id).value;const k=[keep('fp'),keep('fc'),keep('fw')];
+ $('fp').innerHTML='<option value="">Všechny priority</option>'+PRIO.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+ $('fc').innerHTML='<option value="">Všechny kategorie</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
+ $('fw').innerHTML='<option value="">Kdokoli</option><option value="-">Nepřiřazeno</option>'+who.map(w=>`<option>${esc(w)}</option>`).join('');
+ $('fp').value=k[0];$('fc').value=k[1];$('fw').value=k[2]||'';if($('fw').value!==k[2])$('fw').value='';
+}
+['fq','fp','fc','fw','fm'].forEach(id=>$(id).addEventListener('input',render));
+$('ftog').addEventListener('click',()=>{const o=$('fbar').classList.toggle('fo');$('ftog').setAttribute('aria-expanded',o)});
+function visible(){const q=$('fq').value.trim().toLowerCase(),p=$('fp').value,c=$('fc').value,w=$('fw').value,mine=$('fm').checked;
+ return tasks.filter(t=>(!q||(t.title+' '+(t.desc||'')+' '+(t.who||'')).toLowerCase().includes(q))&&(!p||String(t.prio)===p)&&(!c||t.cat===c)&&(!w||(w==='-'?!t.who:t.who===w))&&(!mine||(me&&(String(t.who||'').toLowerCase()===me.toLowerCase()||t.by===me))))}
+
+/* vykreslení */
+function stats(){const n=tasks.length,done=tasks.filter(t=>t.status==='done').length,doing=tasks.filter(t=>t.status==='doing').length,late=tasks.filter(t=>t.status!=='done'&&t.due&&daysTo(t.due)<0).length,crit=tasks.filter(t=>t.status!=='done'&&+t.prio===4).length;
+ const pct=n?Math.round(done/n*100):0;
+ $('stats').innerHTML=`<div class="st glass"><svg class="ring" viewBox="0 0 50 50" aria-hidden="true"><circle class="bgc" cx="25" cy="25" r="20"/><circle class="fg" cx="25" cy="25" r="20" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-pct}"/></svg><div><b>${pct}%</b><span><br>hotovo</span></div></div>
+ <div class="st glass" style="animation-delay:.05s"><div><b>${n-done}</b><span><br>otevřených úkolů</span></div></div>
+ <div class="st glass" style="animation-delay:.1s"><div><b>${doing}</b><span><br>rozpracováno</span></div></div>
+ <div class="st glass" style="animation-delay:.15s"><div><b style="color:${crit?'var(--p4)':'inherit'}">${crit}</b><span><br>kritických</span></div></div>
+ <div class="st glass" style="animation-delay:.2s"><div><b style="color:${late?'var(--p4)':'inherit'}">${late}</b><span><br>po termínu</span></div></div>`}
+function card(t,i){const pr=PRIO.find(p=>p[0]===String(t.prio))||PRIO[1];const cl=t.check||[];const ok=cl.filter(x=>x.ok).length;const d=t.status!=='done'?daysTo(t.due):null;
+ const due=t.due?`<span class="tg ${d!=null&&d<0?'late':d!=null&&d<=2?'soon':''}">${d!=null&&d<0?'⚠ ':''}${fmtD(t.due)}</span>`:'';
+ return `<article class="card${t.status==='done'?' done':''}" style="--pc:${pr[2]};animation-delay:${Math.min(i,10)*35}ms" data-id="${esc(t.id)}" ${canEdit?'draggable="true"':''} tabindex="0" role="button" aria-label="${esc(t.title)}">
+  <h3>${esc(t.title||'Bez názvu')}</h3><div class="tags"><span class="tg pr">${pr[1]}</span>${t.cat?`<span class="tg">${esc(t.cat)}</span>`:''}${due}</div>
+  ${cl.length||t.who?`<div class="foot">${cl.length?`<div class="prog"><i style="width:${Math.round(ok/cl.length*100)}%"></i></div><span class="pn">${ok}/${cl.length}</span>`:'<span style="flex:1"></span>'}${avatar(t.who)}</div>`:''}</article>`}
+function render(){
+ stats();const v=visible();const sort=(a,b)=>(+b.prio||0)-(+a.prio||0)||String(a.due||'9').localeCompare(String(b.due||'9'))||(a.created||0)-(b.created||0);
+ $('board').innerHTML=COLS.map(([k,n,c])=>{const L=v.filter(t=>(t.status||'todo')===k).sort(k==='done'?(a,b)=>(b.updated||0)-(a.updated||0):sort);
+  return `<section class="col glass" data-col="${k}" id="col-${k}"><div class="ch"><span class="dot" style="background:${c}"></span><h2>${n}</h2><span class="n">${L.length}</span>${canEdit?`<button class="plus" data-new="${k}" aria-label="Přidat do ${n}">+</button>`:''}</div><div class="list">${L.map(card).join('')||`<div class="empty">${tasks.length?'Nic tu není':'Zatím žádné úkoly'}</div>`}</div></section>`}).join('');
+ $('tabs').innerHTML=COLS.map(([k,n])=>`<button data-tab="${k}" class="${k===curTab?'on':''}">${n} <b>${v.filter(t=>(t.status||'todo')===k).length}</b></button>`).join('');
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;curTab=b.dataset.tab;$('col-'+curTab).scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'});[...$('tabs').children].forEach(x=>x.classList.toggle('on',x===b))});
+$('board').addEventListener('scroll',()=>{const b=$('board');const i=Math.round(b.scrollLeft/(b.scrollWidth-b.clientWidth||1)*(COLS.length-1));const k=COLS[i][0];if(k!==curTab){curTab=k;[...$('tabs').children].forEach(x=>x.classList.toggle('on',x.dataset.tab===k))}},{passive:true});
+
+/* drag & drop (počítač) */
+let dragId=null;
+$('board').addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(!c)return;dragId=c.dataset.id;c.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(x){}});
+$('board').addEventListener('dragend',e=>{e.target.closest('.card')?.classList.remove('drag');document.querySelectorAll('.col.over').forEach(c=>c.classList.remove('over'))});
+$('board').addEventListener('dragover',e=>{const c=e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')});
+$('board').addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();move(dragId,c.dataset.col);dragId=null});
+function move(id,st){const t=tasks.find(x=>x.id===id);if(!t||t.status===st)return render();const old=t.status;t.status=st;if(st==='done')t.doneAt=Date.now();touch(t);render();const n=COLS.find(c=>c[0]===st)[1];toast('Přesunuto do „'+n+'“',()=>{t.status=old;touch(t);render()})}
+
+/* detail úkolu */
+let edit=null,isNew=false;
+$('board').addEventListener('click',e=>{const p=e.target.closest('[data-new]');if(p){newTask(p.dataset.new);return}const c=e.target.closest('.card');if(c)openTask(c.dataset.id)});
+$('board').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTask(c.dataset.id)}});
+$('add').addEventListener('click',()=>newTask(curTab==='done'?'todo':curTab));
+function newTask(st){edit={id:uid(),title:'',desc:'',status:st||'todo',prio:'2',cat:'',who:'',due:'',check:[],by:me,created:Date.now()};isNew=true;sheet()}
+function openTask(id){const t=tasks.find(x=>x.id===id);if(!t)return;edit=JSON.parse(JSON.stringify(t));isNew=false;sheet()}
+function sheet(){const t=edit,dis=canEdit?'':' disabled';const who=[...new Set(tasks.map(x=>x.who).filter(Boolean).concat(me?[me]:[]))];
+ $('sc').innerHTML=`<input class="ttl" id="et" placeholder="Název úkolu" value="${esc(t.title)}"${dis} aria-label="Název úkolu">
+ <div class="seg" role="group" aria-label="Stav">${COLS.map(([k,n])=>`<button data-st="${k}" class="${t.status===k?'on':''}"${dis}>${n}</button>`).join('')}</div>
+ <div class="grid2">
+  <div><label for="ep">Priorita</label><select id="ep"${dis}>${PRIO.map(([v,l])=>`<option value="${v}"${String(t.prio)===v?' selected':''}>${l}</option>`).join('')}</select></div>
+  <div><label for="ec">Kategorie</label><select id="ec"${dis}><option value="">—</option>${CATS.map(c=>`<option${t.cat===c?' selected':''}>${c}</option>`).join('')}</select></div>
+  <div><label for="ew">Přiřazeno</label><input id="ew" list="wl" value="${esc(t.who)}" placeholder="Jméno nebo GitHub"${dis}><datalist id="wl">${who.map(w=>`<option value="${esc(w)}">`).join('')}</datalist></div>
+  <div><label for="ed">Termín</label><input id="ed" type="date" value="${esc(t.due)}"${dis}></div>
+ </div>
+ <label for="ex">Popis</label><textarea id="ex" placeholder="Co je potřeba udělat, odkazy, poznámky…"${dis}>${esc(t.desc)}</textarea>
+ <div style="margin-top:14px"><span class="lab">Checklist</span><div class="cl" id="cl"></div>${canEdit?`<div class="cadd"><input id="cn" placeholder="Přidat bod a Enter" aria-label="Nový bod checklistu"><button class="btn sm" id="cb">Přidat</button></div>`:''}</div>
+ <p class="meta2">${t.by?`Vytvořil ${esc(t.by)}`:''}${t.created?` · ${new Date(t.created).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}`:''}${t.updated?` · upraveno ${new Date(t.updated).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${t.upBy?' ('+esc(t.upBy)+')':''}`:''}</p>
+ ${canEdit?`<div class="sact">${isNew?'':'<button class="btn ghost del" id="edel">Smazat</button>'}<button class="btn" id="ecan">Zrušit</button><button class="btn red" id="esave">${isNew?'Vytvořit úkol':'Uložit'}</button></div>`:''}`;
+ drawCl();const sh=$('sh');sh.hidden=false;root.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add('open')));if(isNew)setTimeout(()=>$('et').focus(),RM?0:300);
+}
+function drawCl(){const L=edit.check||[];$('cl').innerHTML=L.map((x,i)=>`<div class="ci${x.ok?' ok':''}"><input type="checkbox" data-ci="${i}"${x.ok?' checked':''}${canEdit?'':' disabled'} aria-label="Hotovo"><input type="text" data-ct="${i}" value="${esc(x.t)}"${canEdit?'':' disabled'} aria-label="Bod checklistu">${canEdit?`<button data-cx="${i}" aria-label="Odebrat bod">✕</button>`:''}</div>`).join('')}
+function addCl(){const v=$('cn').value.trim();if(!v)return;(edit.check=edit.check||[]).push({t:v,ok:false});$('cn').value='';drawCl();$('cn').focus()}
+$('sc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.st){edit.status=b.dataset.st;[...b.parentElement.children].forEach(x=>x.classList.toggle('on',x===b));return}
+ if(b.dataset.cx){edit.check.splice(+b.dataset.cx,1);drawCl();return}
+ if(b.id==='cb'){addCl();return}
+ if(b.id==='ecan'){close();return}
+ if(b.id==='esave'){commit();return}
+ if(b.id==='edel'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Opravdu smazat?';return}const t=tasks.find(x=>x.id===edit.id);const i=tasks.indexOf(t);tasks.splice(i,1);deleted.add(t.id);changed.delete(t.id);queue();close(true);render();toast('Úkol smazán',()=>{tasks.splice(i,0,t);deleted.delete(t.id);touch(t);render()})}});
+$('sc').addEventListener('change',e=>{const el=e.target;if(el.dataset.ci){edit.check[+el.dataset.ci].ok=el.checked;el.closest('.ci').classList.toggle('ok',el.checked)}});
+$('sc').addEventListener('input',e=>{const el=e.target;if(el.dataset.ct)edit.check[+el.dataset.ct].t=el.value});
+$('sc').addEventListener('keydown',e=>{if(e.target.id==='cn'&&e.key==='Enter'){e.preventDefault();addCl()}if(e.target.id==='et'&&e.key==='Enter'){e.preventDefault();commit()}});
+function commit(){const t=edit;t.title=$('et').value.trim();if(!t.title){$('et').focus();$('et').placeholder='Napiš název úkolu';return}
+ t.prio=$('ep').value;t.cat=$('ec').value;t.who=$('ew').value.trim();t.due=$('ed').value;t.desc=$('ex').value;t.check=(t.check||[]).filter(x=>String(x.t).trim());
+ const i=tasks.findIndex(x=>x.id===t.id);if(i<0)tasks.push(t);else{if(t.status==='done'&&tasks[i].status!=='done')t.doneAt=Date.now();tasks[i]=t}
+ touch(t);fillFilters();close(true);render();if(isNew){curTab=t.status;toast('Úkol vytvořen ✓')}}
+function close(){const sh=$('sh');if(sh.hidden)return;sh.classList.remove('open');root.style.overflow='';setTimeout(()=>{if(!sh.classList.contains('open'))sh.hidden=true},RM?0:420)}
+$('sx').addEventListener('click',close);$('sbg').addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='n'&&!$('app').hidden&&$('sh').hidden&&canEdit&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();newTask('todo')}});
+{const c=$('scard');let y0=null,dy=0;c.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||c.scrollTop>0||e.target.closest('input,textarea,select,button'))return;y0=e.clientY;dy=0});
+ c.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);if(dy>4){c.style.transition='none';c.style.transform=`translateY(${dy}px)`}});
+ const end=()=>{if(y0==null)return;y0=null;c.style.transition='';c.style.transform='';if(dy>110)close();dy=0};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
+
+addEventListener('beforeunload',e=>{if(changed.size||deleted.size||saving){e.preventDefault();e.returnValue=''}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token)poll()});
+$('lf').addEventListener('submit',e=>{e.preventDefault();login($('tok').value,$('rem').checked)});
+$('out').addEventListener('click',()=>{store.clear();location.reload()});
+let rem0=false;try{rem0=!!localStorage.getItem('czrp-dev')}catch(e){}
+const t0=store.get();if(t0){$('tok').value=t0;$('rem').checked=rem0;login(t0,rem0)}
+}
+</script>
+</body>
+</html>
